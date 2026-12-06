@@ -64,7 +64,7 @@ export default function Doors() {
           <Link href="/tenth" className="td" onClick={() => tap('today_tenth')}>🔟<span>Tenth step</span></Link>
           <Link href="/readings" className="td" onClick={() => tap('today_readings')}>📖<span>Readings</span></Link>
           <Link href="/plan" className="td" onClick={() => tap('today_plan')}>🧭<span>Your plan</span></Link>
-          <Link href="/quiet" className="td" onClick={() => tap('today_quiet')}>⛪<span>Quiet</span></Link>
+          <Link href="/quiet" className="td" onClick={() => tap('today_quiet')}>🪞<span>Reflections</span></Link>
         </div>
       )}
     </>
