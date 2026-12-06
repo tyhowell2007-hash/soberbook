@@ -74,7 +74,7 @@ export default function Readings({ today, index }) {
         the real thing is rougher and more use.
       </p>
 
-      <Link href="/quiet" className="rd-out">&larr; back to Quiet</Link>
+      <Link href="/quiet" className="rd-out">&larr; back to Reflections</Link>
     </div>
   );
 }
