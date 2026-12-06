@@ -60,7 +60,7 @@ export default async function QuietPage() {
       <div className="mast">
         <Link href="/wall" className="back" aria-label="Back to the wall">←</Link>
         <Wordmark />
-        <span className="rt">quiet</span>
+        <span className="rt">reflections</span>
       </div>
       <div className="bar">Nobody here has to agree</div>
       {error

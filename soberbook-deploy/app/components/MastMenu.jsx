@@ -61,11 +61,11 @@ const GROUPS = [
     ],
   },
   {
-    head: 'Quiet things',
+    head: 'Reflective things',
     items: [
       /* ⛪ kept on the row. It came off the bottom bar on 20 Sept; the
          icon was Ty's call and travels with the label. */
-      { href: '/quiet',     label: '⛪ Quiet',        sub: 'No advice, no fixing' },
+      { href: '/quiet',     label: '🪞 Reflections',  sub: 'No advice, no fixing' },
       { href: '/readings',  label: 'Daily readings',  sub: 'Something to read' },
       { href: '/library',   label: '📚 The Library',  sub: 'Free books and guides' },
       { href: '/spaces',    label: '🔒 Private spaces', sub: 'Members-only rooms' },

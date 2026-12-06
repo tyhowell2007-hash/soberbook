@@ -39,8 +39,8 @@ export const RESOURCES = {
   plan:    { label: 'Your safety plan', sub: 'What to do on a hard day', href: '/plan', paths: ['/plan'] },
   now:     { label: 'Ride out the craving', sub: 'A few minutes, step by step', href: '/now', paths: ['/now'] },
   meeting: { label: 'A meeting tonight', sub: 'Online or near you', href: '/meetings', paths: ['/meetings'] },
-  quiet:   { label: 'Quiet', sub: 'No advice, no fixing', href: '/quiet', paths: ['/quiet'],
-             nudge: 'Up late? There’s a Quiet room.', nudgeSub: 'No advice, no fixing. Just somewhere calm to be.' },
+  quiet:   { label: 'Reflections', sub: 'No advice, no fixing', href: '/quiet', paths: ['/quiet'],
+             nudge: 'Up late? Reflections is open.', nudgeSub: 'No advice, no fixing. Just somewhere calm to be.' },
   care:    { label: 'Find care', sub: 'Treatment near you', href: '/rm', paths: ['/rm'] },
 };
 
