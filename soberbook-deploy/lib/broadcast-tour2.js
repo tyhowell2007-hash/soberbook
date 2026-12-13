@@ -44,7 +44,7 @@ export function tour2Email({ optoutUrl }) {
     '',
     'Quick correction, and it is our fault.',
     '',
-    'There is a walkthrough of Sober Book. Our own page said it was',
+    'There is a walkthrough of Recovery Belongs. Our own page said it was',
     'fourteen minutes long. It is three and a half.',
     '',
     'The film got shortened and we never updated the words around it, so',
@@ -72,7 +72,7 @@ export function tour2Email({ optoutUrl }) {
 <div style="font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#1C2320;max-width:520px;margin:0 auto;padding:8px 4px;">
   <p style="margin:0 0 16px;">Hey &mdash;</p>
   <p style="margin:0 0 16px;">Quick correction, and it&rsquo;s our fault.</p>
-  <p style="margin:0 0 16px;">There&rsquo;s a walkthrough of Sober Book. Our own page said it was fourteen minutes long. It&rsquo;s <b>three and a half</b>.</p>
+  <p style="margin:0 0 16px;">There&rsquo;s a walkthrough of Recovery Belongs. Our own page said it was fourteen minutes long. It&rsquo;s <b>three and a half</b>.</p>
   <p style="margin:0 0 20px;">The film got shortened and we never updated the words around it, so anyone who went to watch it was told it was four times longer than it is. If you took one look at that and decided you didn&rsquo;t have the time &mdash; that was us, not you.</p>
   <p style="margin:0 0 22px;">
     <a href="https://soberbook.app/tour" style="display:inline-block;background:#1B6B4A;color:#F7FAF8;text-decoration:none;font-weight:600;padding:14px 26px;border-radius:10px;">Watch it &mdash; 3&frac12; minutes</a>

@@ -44,7 +44,7 @@
 export const TOUR_BROADCAST_KEY = 'tour-2026-09-01';
 
 export function tourEmail({ optoutUrl }) {
-  const subject = 'I made a walkthrough of Sober Book';
+  const subject = 'I made a walkthrough of Recovery Belongs';
 
   /* ⚠️ The plain-text part is not politeness. An HTML-only body is a
      well-known spam signal, and it is what a stripped-down mail app and
@@ -72,7 +72,7 @@ export function tourEmail({ optoutUrl }) {
     'soberbook.app',
     '',
     '---',
-    "This is the only email like this you'll get from me. Otherwise Sober Book",
+    "This is the only email like this you'll get from me. Otherwise Recovery Belongs",
     'only ever emails you when an actual person has answered you.',
     'Stop all emails: ' + optoutUrl,
   ].join('\n');
@@ -98,7 +98,7 @@ export function tourEmail({ optoutUrl }) {
   <p style="margin:0 0 24px;color:#5f7a6a;">soberbook.app</p>
   <hr style="border:0;border-top:1px solid #e4ebe7;margin:0 0 14px;">
   <p style="margin:0;font-size:13px;line-height:1.6;color:#5f7a6a;">
-    This is the only email like this you&rsquo;ll get from me. Otherwise Sober Book only ever emails you when an actual person has answered you.
+    This is the only email like this you&rsquo;ll get from me. Otherwise Recovery Belongs only ever emails you when an actual person has answered you.
     <a href="${optoutUrl}" style="color:#5f7a6a;">Stop all emails</a>.
   </p>
 </div></body></html>`;

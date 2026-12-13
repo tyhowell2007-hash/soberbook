@@ -102,12 +102,12 @@ export default function GetApp() {
       {step === 4 && <>
         <Progress n={4} />
         <h2 className="ga-h">Sign in, and you&rsquo;re in</h2>
-        <p className="ga-p">Open <b>Recovery Belongs</b> and use the <b>same email and password</b> you use for Sober Book. No new account. Everything you have is already there.</p>
+        <p className="ga-p">Open <b>Recovery Belongs</b> and use the <b>same email and password</b> you use on soberbook.app. No new account. Everything you have is already there.</p>
         <div className="ga-pic ga-signin">
           <RbIcon size={52} />
           <div className="ga-wm">recovery belongs</div>
-          <div className="ga-field">Your Sober Book email</div>
-          <div className="ga-field">Your Sober Book password</div>
+          <div className="ga-field">Your Recovery Belongs email</div>
+          <div className="ga-field">Your Recovery Belongs password</div>
           <div className="ga-fake-go">Sign in</div>
         </div>
         <p className="ga-cap">What you&rsquo;ll see when the new app opens.</p>

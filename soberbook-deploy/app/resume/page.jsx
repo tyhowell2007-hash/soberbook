@@ -3,7 +3,7 @@ import { serverClient } from '../../lib/supabase-server';
 import Builder from './Builder';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Resume builder · Sober Book', robots: { index: false, follow: false } };
+export const metadata = { title: 'Resume builder · Recovery Belongs', robots: { index: false, follow: false } };
 
 /* =====================================================================
    /resume — THE RESUME BUILDER.  9 Nov 2026 (0205).

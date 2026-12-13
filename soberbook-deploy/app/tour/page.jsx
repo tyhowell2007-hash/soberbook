@@ -53,9 +53,9 @@ import BrandName from '../components/BrandName';
    length of a thing people are avoiding because it seems long is a
    strange way to lose. */
 export const metadata = {
-  title: 'A walkthrough of Sober Book',
+  title: 'A walkthrough of Recovery Belongs',
   description:
-    'Three and a half minutes, start to finish — what Sober Book does and how to use it.',
+    'Three and a half minutes, start to finish — what Recovery Belongs does and how to use it.',
 };
 
 export default function TourPage() {

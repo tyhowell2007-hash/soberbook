@@ -39,9 +39,9 @@ import BrandName from '../components/BrandName';
    ===================================================================== */
 
 export const metadata = {
-  title: 'Support — Sober Book',
+  title: 'Support — Recovery Belongs',
   description:
-    'How to get help with Sober Book: signing in, your account, reporting someone, and who to call if you need somebody right now.',
+    'How to get help with Recovery Belongs: signing in, your account, reporting someone, and who to call if you need somebody right now.',
 };
 
 export default async function Support() {
@@ -190,7 +190,7 @@ export default async function Support() {
         <Link href="/delete-account">Delete your account</Link>
       </p>
       <p className="fine">
-        Sober Book LLC · Cadiz, Ohio ·{' '}
+        Recovery Belongs · operated by Sober Book LLC · Cadiz, Ohio ·{' '}
         <a href="mailto:hello@soberbook.app">hello@soberbook.app</a>
       </p>
     </div>

@@ -26,7 +26,7 @@ import GratitudeRoom from './Room';
    ===================================================================== */
 
 export const metadata = {
-  title: 'One good thing · Sober Book',
+  title: 'One good thing · Recovery Belongs',
   /* Behind the login wall already. It is noindex for the same reason the
      check-in is: a page of things people are grateful for is exactly the
      sort of URL that should never turn up in a search result beside

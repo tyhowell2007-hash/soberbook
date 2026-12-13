@@ -146,8 +146,8 @@ async function nativeDisable(supabase) {
 /** Where to send somebody whose phone is blocking alerts. */
 export function blockedHow() {
   return nativePush()
-    ? 'Your iPhone is blocking alerts for Sober Book. Open the iPhone Settings app, tap Sober Book, then Notifications, and turn on Allow Notifications.'
-    : 'Your phone is blocking notifications for Sober Book. You’d have to turn them back on in your browser settings — we can’t ask again from here.';
+    ? 'Your iPhone is blocking alerts for Recovery Belongs. Open the iPhone Settings app, tap Recovery Belongs, then Notifications, and turn on Allow Notifications.'
+    : 'Your phone is blocking notifications for Recovery Belongs. You’d have to turn them back on in your browser settings — we can’t ask again from here.';
 }
 
 /* Can this device do it at all, and if not, say WHICH thing is missing.
@@ -166,7 +166,7 @@ export function pushSupport() {
   return {
     supported: false,
     why: iOSish
-      ? 'On iPhone, notifications only work once Sober Book is on your home screen. Tap Share, then Add to Home Screen, and open it from there.'
+      ? 'On iPhone, notifications only work once Recovery Belongs is on your home screen. Tap Share, then Add to Home Screen, and open it from there.'
       : 'This browser can’t do notifications.',
   };
 }

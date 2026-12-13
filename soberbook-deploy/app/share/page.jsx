@@ -6,7 +6,7 @@ import { cardUrl, cardLabel, qrSvg } from '../../lib/share-card';
 import ShareBits from './ShareBits';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Share my profile · Sober Book' };
+export const metadata = { title: 'Share my profile · Recovery Belongs' };
 
 /* =====================================================================
    /share — MY CARD, MY QR CODE.  1 Nov 2026 (0199).

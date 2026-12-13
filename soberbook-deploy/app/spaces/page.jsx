@@ -4,7 +4,7 @@ import { serverClient } from '../../lib/supabase-server';
 import SpacesList from './SpacesList';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Private spaces · Sober Book' };
+export const metadata = { title: 'Private spaces · Recovery Belongs' };
 
 /* =====================================================================
    /spaces — PRIVATE SPACES. 27 Nov 2026 (Kenny, drop 3b; Ty OK'd).

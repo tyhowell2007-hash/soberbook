@@ -69,7 +69,7 @@ export default async function TicketsBoard() {
     same: tickets.filter((x) => x.id !== t.id && x.category === t.category && (x.screen || '') === (t.screen || '')
       && Math.abs(new Date(x.created_at) - new Date(t.created_at)) <= SIX
       && ['new', 'working'].includes(x.status)).length,
-    replies: (replies[t.id] || []).map((r) => ({ who: name(r.author_id) || 'Sober Book', body: r.body, at: r.created_at })),
+    replies: (replies[t.id] || []).map((r) => ({ who: name(r.author_id) || 'Recovery Belongs', body: r.body, at: r.created_at })),
   }));
 
   return <Board tickets={list} />;

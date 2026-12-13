@@ -67,7 +67,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <div className="sbk"><b>{es ? '¿Necesita personas, no solo un programa?' : 'Need people, not just a program?'}</b><p>{es ? 'Sober Book es una red social gratuita para personas en recuperación.' : 'Sober Book is a free social network for people in recovery.'}</p><a className="rm-btn sm" href="https://soberbook.app">{es ? 'Únase a Sober Book' : 'Join Sober Book'}</a></div>
+      <div className="sbk"><b>{es ? '¿Necesita personas, no solo un programa?' : 'Need people, not just a program?'}</b><p>{es ? 'Recovery Belongs es una red social gratuita para personas en recuperación.' : 'Recovery Belongs is a free social network for people in recovery.'}</p><a className="rm-btn sm" href="https://soberbook.app">{es ? 'Únase a Recovery Belongs' : 'Join Recovery Belongs'}</a></div>
 
     </div>
   );

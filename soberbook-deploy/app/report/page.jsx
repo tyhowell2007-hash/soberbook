@@ -8,7 +8,7 @@ import ReportForm from '../components/ReportForm';
    saying what failed. Signed out? middleware sends you to /login, and
    /support has the signed-out form.
    ===================================================================== */
-export const metadata = { title: 'Report a problem · Sober Book' };
+export const metadata = { title: 'Report a problem · Recovery Belongs' };
 export const dynamic = 'force-dynamic';
 
 const clip = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');

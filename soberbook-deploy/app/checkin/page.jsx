@@ -16,7 +16,7 @@ import BrandName from '../components/BrandName';
    nothing on this page is recorded: no "opened" stamp, no counter.
    ===================================================================== */
 
-export const metadata = { title: 'Checking in — Sober Book' };
+export const metadata = { title: 'Checking in — Recovery Belongs' };
 
 export default function Checkin() {
   return (

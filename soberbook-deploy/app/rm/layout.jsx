@@ -64,7 +64,7 @@ export default function RmLayout({ children }) {
       <main id="main" className="wrap">{children}</main>
       <footer className="foot"><div className="wrap">
         <div><b>RecoveryMap</b>
-          <p>{L === 'es' ? 'Un servicio de Sober Book.' : 'A service of Sober Book.'}</p>
+          <p>{L === 'es' ? 'Un servicio de Recovery Belongs.' : 'A service of Recovery Belongs.'}</p>
           {/* Everything else is in the menu above. Start here is the one
               page that isn't, so it gets a link down here. */}
           <p><a href={`${b}/for-you`}>{L === 'es' ? '¿No sabe por dónde empezar? Empiece aquí' : 'Not sure where to begin? Start here'}</a></p></div>

@@ -24,12 +24,12 @@ export async function POST(req) {
   if (!t) return NextResponse.json({ error: 'Already handled.' }, { status: 409 });
 
   const words = b.status === 'removed'
-    ? 'The image you asked about has been removed from Sober Book.'
-    : 'We looked into your request and couldn’t find an image matching it on Sober Book. If you can send a link or more detail, reply to hello@soberbook.app and we’ll look again right away.';
+    ? 'The image you asked about has been removed from Recovery Belongs.'
+    : 'We looked into your request and couldn’t find an image matching it on Recovery Belongs. If you can send a link or more detail, reply to hello@soberbook.app and we’ll look again right away.';
   await sendMail({
     to: t.email, subject: `Your request TD-${String(t.num).padStart(4, '0')}`,
-    text: `${words}\n\n— Sober Book\nhello@soberbook.app`,
-    html: `<p>${words}</p><p>— Sober Book<br>hello@soberbook.app</p>`,
+    text: `${words}\n\n— Recovery Belongs\nhello@soberbook.app`,
+    html: `<p>${words}</p><p>— Recovery Belongs<br>hello@soberbook.app</p>`,
   });
   return NextResponse.json({ ok: true });
 }

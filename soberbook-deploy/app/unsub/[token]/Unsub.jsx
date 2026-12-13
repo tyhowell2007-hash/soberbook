@@ -38,7 +38,7 @@ export default function Unsub({ token }) {
             left, or been removed from the room. */}
         <p style={{ fontSize: '14px', color: '#5E6788', lineHeight: 1.7, margin: 0 }}>
           Your account is untouched and nothing else has changed. Replies and
-          messages are still waiting for you inside Sober Book whenever you
+          messages are still waiting for you inside Recovery Belongs whenever you
           open it. You can switch these back on any time from your own page.
         </p>
       </div>
@@ -79,7 +79,7 @@ export default function Unsub({ token }) {
       {state === 'failed' && (
         <p style={{ fontSize: '13px', color: '#8A2F2F', marginTop: '14px', lineHeight: 1.6 }}>
           That didn&rsquo;t go through. Try once more &mdash; or you can switch them
-          off yourself on your own page inside Sober Book.
+          off yourself on your own page inside Recovery Belongs.
         </p>
       )}
 

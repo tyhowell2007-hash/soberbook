@@ -6,7 +6,7 @@ import RoomSwitch from './RoomSwitch';
 import Wordmark from '../components/Wordmark';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'The rooms — Sober Book' };
+export const metadata = { title: 'The rooms — Recovery Belongs' };
 
 /* =====================================================================
    THE ROOMS — and nothing else, since 29 Sept 2026.

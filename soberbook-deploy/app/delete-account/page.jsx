@@ -29,9 +29,9 @@ import BrandName from '../components/BrandName';
    ===================================================================== */
 
 export const metadata = {
-  title: 'Delete your account — Sober Book',
+  title: 'Delete your account — Recovery Belongs',
   description:
-    'How to delete your Sober Book account and everything in it, what gets removed, and what does not.',
+    'How to delete your Recovery Belongs account and everything in it, what gets removed, and what does not.',
 };
 
 export default function DeleteAccount() {
