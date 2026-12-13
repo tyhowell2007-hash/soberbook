@@ -151,7 +151,7 @@ export default function Rules() {
 
       <h3>6. Don&apos;t kick somebody who fell</h3>
       <p>
-        A relapse posted here is somebody coming back. Answer it, or scroll past
+        A return to use posted here is somebody coming back. Answer it, or scroll past
         it.
       </p>
 

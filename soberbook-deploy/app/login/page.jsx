@@ -565,7 +565,7 @@ export default function Landing() {
       : `That’s ${n.toLocaleString()} day${n === 1 ? '' : 's'}. Proud of you. 🪙`;
   }
 
-  const TICK_A = ['18+ only', 'Live sober clock', 'Recovery coins', 'Talk Rooms', 'Meetings any hour', 'Anonymous if you want', 'All paths welcome'];
+  const TICK_A = ['18+ only', 'Live recovery clock', 'Recovery coins', 'Talk Rooms', 'Meetings any hour', 'Anonymous if you want', 'All paths welcome'];
   const TICK_B = ['RecoveryMap', 'A plan for 3 a.m.', 'Daily pledge', 'Readings', 'Rooms for every path', 'Chat', 'Somewhere quiet'];
   const strip = (arr) => [...arr, ...arr].map((w, i) => (
     <span key={i}><span>{w}</span><span className="lx-star">✦</span></span>));
@@ -621,7 +621,7 @@ export default function Landing() {
           <div className="lx-stage" aria-hidden="true">
             <div className="lx-phone"><div className="lx-scr">
               <div className="lx-bar">{brand.key === 'rb' ? 'RECOVERY BELONGS' : 'SOBER BOOK'}<span>The wall</span></div>
-              <div className="lx-clock"><small>SOBER RIGHT NOW</small>
+              <div className="lx-clock"><small>IN RECOVERY RIGHT NOW</small>
                 <div className="lx-day">Day {clk.d}</div>
                 <div className="lx-hms"><div>{clk.h}<em>HRS</em></div><div>{clk.m}<em>MIN</em></div><div>{clk.s}<em>SEC</em></div></div>
               </div>
@@ -883,7 +883,7 @@ export default function Landing() {
 
           <div className="lx-grid">
             <div className="lx-tile lx-green lx-wide">
-              <div className="lx-ic">⏱️</div><h3>Your live sober clock</h3>
+              <div className="lx-ic">⏱️</div><h3>Your live recovery clock</h3>
               <p>Ticking right on your page, down to the second. Day one counts too.</p>
               <div className="lx-big" aria-hidden="true">
                 <div><b>{clk.d}</b><em>DAYS</em></div><div><span>{clk.h}</span><em>HRS</em></div>
@@ -931,7 +931,7 @@ export default function Landing() {
             <div><span className="lx-x">✕</span><p><b>Sell your information</b>Not to a treatment centre, not to anybody. Ever.</p></div>
             <div><span className="lx-x">✕</span><p><b>Show your email or real name</b>Other members only ever see your handle.</p></div>
             <div><span className="lx-x">✕</span><p><b>Rank people</b>No leaderboards. Day one sits right next to day 1,000.</p></div>
-            <div><span className="lx-x">✕</span><p><b>Judge your path</b>Suboxone, MAT, the rooms, your own way. All paths welcome.</p></div>
+            <div><span className="lx-x">✕</span><p><b>Judge your path</b>Suboxone, MOUD, the rooms, your own way. All paths welcome.</p></div>
           </div>
         </div>
       </section>

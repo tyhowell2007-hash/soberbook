@@ -35,24 +35,25 @@ import './foryou.css';
    leads and starts big: Kenny's ask, the tool he most wants people to
    know about. `id` must never change once shipped — it is the key a
    member's saved arrangement uses. */
+/* 13 Dec 2026 — reordered so the daily tools lead (Jesse found For You
+   overwhelming). Only the first six show until "See all tools". */
 const TOOLS = [
-  { id: 'resume',   href: '/resume',        label: 'Resume builder',   sub: 'A professional resume, ready to send in minutes', hot: true, big: true },
-  { id: 'care',     href: '/rm',            label: 'Find care',        sub: 'Treatment near you, from Dr. Nicole Labor’s directory', big: true },
-  /* 27 Nov, drop 2 — the Library joins now that it exists. */
-  { id: 'library',  href: '/library',       label: 'The Library',      sub: 'Free books and guides, read here or from the source', big: true },
-  /* 27 Nov, drop 3b — members-only rooms, now that they exist. */
-  { id: 'spaces',   href: '/spaces',        label: 'Private spaces',   sub: 'The Women’s Room and the LGBTQ+ Room, members only' },
   { id: 'checkin',  href: '/wall#pledge',   label: 'Check in',         sub: 'How you’re doing today' },
+  { id: 'readings', href: '/readings',      label: 'Daily readings',   sub: 'Wisdom from many faiths' },
+  { id: 'tenth',    href: '/tenth',         label: 'Daily reflection', sub: 'Look back at your day' },
   { id: 'plan',     href: '/plan',          label: 'Your safety plan', sub: 'What to do on a hard day' },
-  { id: 'readings', href: '/readings',      label: 'Daily readings',   sub: 'Something to read today' },
   { id: 'gratitude',href: '/gratitude',     label: 'Gratitude',        sub: 'One good thing' },
-  { id: 'tenth',    href: '/tenth',         label: 'Tenth step',       sub: 'Look back at your day' },
-  { id: 'quiet',    href: '/quiet',         label: '⛪ Quiet',          sub: 'No advice, no fixing' },
+  { id: 'care',     href: '/rm',            label: 'Find care',        sub: 'Treatment near you, from Dr. Nicole Labor’s directory' },
+  { id: 'help',     href: '/help',          label: 'Hotlines and help',sub: 'Places that aren’t us' },
   { id: 'sage',     href: '/resources',     label: 'Ask Sage',         sub: 'Answers, any time' },
+  { id: 'quiet',    href: '/quiet',         label: 'Quiet practices',  sub: 'Breathing, sitting, no advice' },
+  { id: 'library',  href: '/library',       label: 'The Library',      sub: 'Free books and guides, read here or from the source' },
+  { id: 'resume',   href: '/resume',        label: 'Resume builder',   sub: 'A professional resume, ready to send in minutes' },
   { id: 'circle',   href: '/circle',        label: 'Your circle',      sub: 'The people who started when you did' },
   { id: 'find',     href: '/find',          label: 'Find someone',     sub: 'Search by name or handle' },
   { id: 'missed',   href: '/notifications', label: 'What you missed',  sub: 'Replies, messages, hellos' },
-  { id: 'help',     href: '/help',          label: 'Hotlines and help',sub: 'Places that aren’t us' },
+  /* 27 Nov, drop 2 — the Library joins now that it exists. */
+  /* 27 Nov, drop 3b — members-only rooms, now that they exist. */
 ];
 
 const FOOT = [

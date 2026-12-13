@@ -293,7 +293,7 @@ export default function Welcome() {
             </div>
           )}
 
-          <label htmlFor="d">Sober date — optional</label>
+          <label htmlFor="d">Recovery date — optional</label>
           <input id="d" type="date" value={since} onChange={(e) => setSince(e.target.value)} />
           {/* ⚠️ "or if you&apos;re here for somebody else" added Aug 17.
 

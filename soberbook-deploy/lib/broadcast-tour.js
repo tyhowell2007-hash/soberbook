@@ -63,7 +63,7 @@ export function tourEmail({ optoutUrl }) {
     '',
     'Three things people keep missing:',
     '',
-    '  · You can change your sober date whenever you want — and put in the',
+    '  · You can change your recovery date whenever you want — and put in the',
     '    years you already had before you got here.',
     '  · The bell tells you when somebody answered you. Easy to walk past.',
     '  · You can post without your name on it.',
@@ -90,7 +90,7 @@ export function tourEmail({ optoutUrl }) {
   </p>
   <p style="margin:0 0 8px;">Three things people keep missing:</p>
   <ul style="margin:0 0 20px;padding-left:20px;">
-    <li style="margin-bottom:6px;">You can change your sober date whenever you want &mdash; and put in the years you already had before you got here.</li>
+    <li style="margin-bottom:6px;">You can change your recovery date whenever you want &mdash; and put in the years you already had before you got here.</li>
     <li style="margin-bottom:6px;">The bell tells you when somebody answered you. Easy to walk straight past.</li>
     <li>You can post without your name on it.</li>
   </ul>

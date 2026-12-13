@@ -1,4 +1,4 @@
-import { READINGS } from './texts';
+import { READINGS } from './faiths';
 
 /* =====================================================================
    WHICH READING IS TODAY'S.  26 Sept 2026.

@@ -171,7 +171,7 @@ export default function FindCare({ snapshot }) {
               {lv.length > 0 && (
                 <div className="fc-tags">
                   {lv.map((t) => (
-                    <span key={t} className={'fc-tag' + (t === 'Medication (MAT)' ? ' is-mat' : '')}>{t}</span>
+                    <span key={t} className={'fc-tag' + (t === 'Medication (MOUD)' ? ' is-mat' : '')}>{t}</span>
                   ))}
                 </div>
               )}

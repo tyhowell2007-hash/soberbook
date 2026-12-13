@@ -62,7 +62,7 @@ export function UpdateForm({ center, lang }) {
         <label>{es ? 'Sitio web' : 'Website'}<input name="website" maxLength={120} /></label>
         <label>{es ? 'Horario' : 'Hours'}<input name="hours" maxLength={120} placeholder="Mon–Fri 8–5" /></label>
         <label>{es ? 'Idiomas' : 'Languages'}<input name="languages" maxLength={120} /></label>
-        {yn('mat_friendly', es ? 'Acepta personas con medicamentos (MAT)' : 'Welcomes people on medication (MAT)')}
+        {yn('mat_friendly', es ? 'Acepta personas con medicamentos (MOUD)' : 'Welcomes people on medication (MOUD)')}
         {yn('takes_children', es ? 'Acepta padres con hijos' : 'Takes parents with children')}
         {yn('lgbtq_affirming', 'LGBTQ+ affirming')}
         {yn('court_involved', es ? 'Personas de la corte o cárcel' : 'Serves people from court or jail')}

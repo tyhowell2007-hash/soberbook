@@ -131,7 +131,7 @@ export default function TalksHome({ rooms, initial, canHost, startRoom }) {
             <p className="tk-sub">It shows up in the room{onWall ? ' and on the wall' : ''}. Anyone can come listen.</p>
 
             <p className="tk-fl">What's it about?</p>
-            <input className="tk-field" maxLength={80} value={topic} placeholder="Getting through the holidays sober"
+            <input className="tk-field" maxLength={80} value={topic} placeholder="Getting through the holidays"
                    onChange={(e) => setTopic(e.target.value)} />
             <div className="tk-chips">
               {TOPICS.map((x) => (

@@ -107,6 +107,8 @@ const CRAVING = [
    Check in when today's pledge hasn't been said yet, and on Post once it
    has, so it needs to know which. Only a yes/no leaves this component —
    never the why. */
+const PATHS = ['follow my path', 'take care of myself', 'stay in recovery'];
+
 export default function Pledge({ onStatus } = {}) {
   const [s, setS] = useState(null);      // null = still asking the server
   const [count, setCount] = useState(null);
@@ -116,6 +118,14 @@ export default function Pledge({ onStatus } = {}) {
   const [openReview, setOpenReview] = useState(false);
   const [note, setNote] = useState('');
   const [offered, setOffered] = useState(false);
+  /* 13 Dec 2026 — the pledge names the member's own path (Jesse, Dec 9:
+     recovery-empowered language). The choice only changes the words on
+     the button; it is kept on this device and never sent anywhere. */
+  const [path, setPath] = useState(0);
+  useEffect(() => {
+    try { const v = Number(localStorage.getItem('pledge_path')); if (v >= 0 && v < PATHS.length) setPath(v); } catch {}
+  }, []);
+  function pickPath(i) { setPath(i); try { localStorage.setItem('pledge_path', String(i)); } catch {} }
 
   /* 🔴 TELL THE SERVER WHERE THIS PERSON ACTUALLY IS — 3 Sept.
 
@@ -298,11 +308,18 @@ export default function Pledge({ onStatus } = {}) {
             yesterday, which is why the streak counts pledges and not
             sober days. */}
         <button type="button" className="pl-go" disabled={busy} onClick={say}>
-          {busy ? 'One second…' : 'I pledge to stay sober today'}
+          {busy ? 'One second…' : 'I pledge to ' + PATHS[path] + ' today'}
         </button>
         {/* ⚠️ Said BEFORE they type, not after. Somebody deciding how
             honest to be needs to know who reads it at the moment they
             decide, not once it's saved. */}
+        <div className="pl-craves" role="group" aria-label="Choose your pledge">
+          {PATHS.map((t, i) => (
+            <button type="button" key={t} aria-pressed={path === i}
+                    className={'pl-crave' + (path === i ? ' on' : '')}
+                    onClick={() => pickPath(i)}>{t}</button>
+          ))}
+        </div>
         <p className="pl-priv">Only you ever see this.</p>
       </div>
     );
@@ -427,11 +444,12 @@ export default function Pledge({ onStatus } = {}) {
           ⚠️ On the DONE card only. The ask state is the morning screen;
           an inventory link over "One more day" at 6am is the wrong
           sentence at the wrong hour. */}
-      <Link href="/tenth" className="tenth-door" onClick={() => tap('pledge_tenth')}>◆ Your 10th step ›</Link>
+      <Link href="/tenth" className="tenth-door" onClick={() => tap('pledge_tenth')}>◆ Your daily reflection ›</Link>
+      <Link href="/readings" className="tenth-door pl-read-door" onClick={() => tap('pledge_reading')}>📖 Today’s reading ›</Link>
       {/* ⭐ 9 Nov 2026 — the day's reading, offered next to the 10th step
           once today is said (it left the top-of-Home buttons). Same
           always-here rule as the line above: a link you can find twice. */}
-      <Link href="/readings" className="tenth-door pl-read-door" onClick={() => tap('pledge_reading')}>📖 Today’s reading ›</Link>
+
 
       {/* ⭐ THE ONLY THING ANYBODY ELSE TOUCHES: A COUNT. No names, no
           handles, no ranking, and no member's number ever sits next to

@@ -44,7 +44,7 @@ export default function Privacy() {
           password. It is never shown to another member. Ever.</li>
         <li><strong>Your handle</strong>, and a display name and picture if you
           add them.</li>
-        <li><strong>Your sober date</strong>, if you enter one, and whatever you
+        <li><strong>Your recovery date</strong>, if you enter one, and whatever you
           choose to fill in — a line about yourself, your town, your programs,
           what you&apos;re into, whether you&apos;re sponsoring.</li>
         <li><strong>What you post</strong> — your words, and any photo or video
@@ -142,7 +142,7 @@ export default function Privacy() {
         <li><strong>The reason you write when you pledge.</strong> That text is
           not shown to another member, to a friend, or to us — there is no way
           to ask the database for it, and Sage is not getting one.</li>
-        <li>Your email, your handle, your sober date, or anything you have
+        <li>Your email, your handle, your recovery date, or anything you have
           hidden on your profile. We send your question and nothing else, so
           the company that runs it could not identify who asked even if they
           wanted to.</li>
