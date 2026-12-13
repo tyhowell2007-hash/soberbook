@@ -14,7 +14,7 @@
    output is a constant.
    ===================================================================== */
 
-export const PUSH_TITLE = 'Sober Book';
+export const PUSH_TITLE = 'Recovery Belongs';
 /* 13 Nov 2026 — alerts to the iPhone app carry the in-app name. Web push
    (browsers, soberbook.app) keeps PUSH_TITLE. See lib/brand.js. */
 export const APP_PUSH_TITLE = 'Recovery Belongs';

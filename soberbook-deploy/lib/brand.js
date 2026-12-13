@@ -24,13 +24,21 @@ export const BRANDS = {
 
 const IN_APP = ['SoberBookiOS', 'RecoveryBelongs'];
 
+/* ⭐ 13 Dec 2026 — RECOVERY BELONGS FOR EVERYONE. Ty: "Everyone, now."
+   Kenny: "Change over the branding… top to bottom." The website, the
+   iPhone app and Android all wear Recovery Belongs. The user-agent check
+   is kept (and `ua` still accepted) so going back is one line: restore
+   `ua && IN_APP.some((t) => ua.includes(t)) ? BRANDS.rb : BRANDS.sb`.
+   ⚠️ The legal company is still Sober Book LLC until Ohio approves the
+   name change, so legal pages say "operated by Sober Book LLC". */
+// eslint-disable-next-line no-unused-vars
 export function brandFromUA(ua) {
-  return ua && IN_APP.some((t) => ua.includes(t)) ? BRANDS.rb : BRANDS.sb;
+  return BRANDS.rb;
 }
 
 /* For plain functions (not components) that run in the browser. On the
    server it answers Sober Book — server code uses serverBrand() instead. */
 export function brandNow() {
-  if (typeof navigator === 'undefined') return BRANDS.sb;
+  if (typeof navigator === 'undefined') return BRANDS.rb;
   return brandFromUA(navigator.userAgent);
 }
