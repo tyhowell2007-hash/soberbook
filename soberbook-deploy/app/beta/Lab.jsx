@@ -203,7 +203,10 @@ export function SurveyCard({ title, lede, survey, onDone, onSkip }) {
     <div className="bl-card">
       <h3>{title}</h3>
       {lede && <p>{lede}</p>}
-      {(survey.questions || []).map((q) => (
+      {(survey.questions || [])
+        /* 13 Dec — showIf: {q, score}. Jesse's Belonging B2 only shows after a No on B1. */
+        .filter((q) => !q.showIf || ans[q.showIf.q]?.score === q.showIf.score)
+        .map((q) => (
         <div key={q.id}>
           <div className="bl-q">{q.prompt}</div>
           {q.type === 'scale5' && <div className="bl-scale">{[1, 2, 3, 4, 5].map((n) => pick(q, n, n))}</div>}

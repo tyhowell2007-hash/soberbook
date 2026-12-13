@@ -23,7 +23,7 @@ const SEGMENTS = [
   { key: 'all',     label: 'Everyone' },
   { key: 'posters', label: 'Have posted or replied' },
   { key: 'quiet',   label: 'Never posted (readers)' },
-  { key: 'sober',   label: 'Have a sober date' },
+  { key: 'sober',   label: 'Have a recovery date' },
   { key: 'anon',    label: 'Anonymous mode' },
   { key: 'open',    label: 'Open mode' },
 ];

@@ -21,6 +21,10 @@ export const metadata = { title: 'Private spaces · Sober Book' };
    • Moderation is the usual report button, with Ty and Kenny.
    ===================================================================== */
 export default async function SpacesPage() {
+  /* 13 Dec 2026 — paused for the beta (Jesse, Dec 9): private rooms until
+     we can keep them safe; scripture readings until there is an
+     interfaith reflection library. Delete this line to bring it back. */
+  redirect('/wall');
   const supabase = serverClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect('/login');

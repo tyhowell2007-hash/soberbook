@@ -174,7 +174,7 @@ export default function Passage({ r, back }) {
         <span className="rd-talkarrow" aria-hidden="true">&rarr;</span>
       </button>
 
-      <p className="rd-src">{TRANSLATION}</p>
+      <p className="rd-src">{r.src || TRANSLATION}</p>
       {/* 🔴 No tick, no "read", nothing recorded. You were never here. */}
     </div>
   );

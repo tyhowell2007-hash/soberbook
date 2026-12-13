@@ -31,7 +31,7 @@ export default async function Home() {
         <h2>{es ? '¿Por dónde quiere empezar?' : 'Where do you want to start?'}</h2>
         <div className="paths">
           <a className="path" href={`${b}/search`}><h3>{es ? 'Tratamiento cerca de usted' : 'Treatment near you'}</h3><p>{es ? 'Programas para drogas, alcohol y salud mental.' : 'Programs for drugs, alcohol and mental health.'}</p></a>
-          <a className="path" href={`${b}/housing`}><h3>{es ? 'Vivienda de recuperación' : 'Recovery housing'}</h3><p>{es ? 'Vivienda sobria cerca de usted, y cómo encontrar una Oxford House.' : 'Sober living near you, and how to find an Oxford House.'}</p></a>
+          <a className="path" href={`${b}/housing`}><h3>{es ? 'Vivienda de recuperación' : 'Recovery housing'}</h3><p>{es ? 'Vivienda sobria cerca de usted, y cómo encontrar una Oxford House.' : 'Recovery housing near you, and how to find an Oxford House.'}</p></a>
           <a className="path" href={`${b}/online`}><h3>{es ? 'Empiece desde su teléfono' : 'Start from your phone'}</h3><p>{es ? 'Telemedicina para opioides y alcohol.' : 'Telehealth for opioids and alcohol.'}</p></a>
           <a className="path" href={`${b}/meetings`}><h3>{es ? 'Reuniones gratuitas' : 'Free meetings'}</h3><p>{es ? 'AA, NA, SMART, Recovery Dharma y más.' : 'AA, NA, SMART, Recovery Dharma, Celebrate Recovery and more.'}</p></a>
         </div>
@@ -45,7 +45,7 @@ export default async function Home() {
           <a href={`${b}/for-you#moms`}>{es ? 'Embarazada o mamá reciente' : 'Pregnant or a new mom'}</a>
           <a href={`${b}/for-you#veterans`}>{es ? 'Veterano' : 'A veteran'}</a>
           <a href={`${b}/for-you#reentry`}>{es ? 'Saliendo de la cárcel' : 'Leaving jail or prison'}</a>
-          <a href={`${b}/for-you#medication`}>{es ? 'Tomando medicamentos (MAT)' : 'On medication (MAT)'}</a>
+          <a href={`${b}/for-you#medication`}>{es ? 'Tomando medicamentos (MOUD)' : 'On medication (MOUD)'}</a>
           <a href={`${b}/for-you#money`}>{es ? 'Sin seguro' : 'Without insurance'}</a>
         </div>
       </section>
@@ -62,7 +62,7 @@ export default async function Home() {
             ['php', 'Gran parte del día, y en la noche a casa.', 'Treatment for much of the day, then home at night. Also called PHP.'],
             ['iop', 'Varias horas al día, varios días a la semana.', 'Several hours a day, several days a week. Also called IOP.'],
             ['medication_assisted', 'Suboxone, metadona, Vivitrol y otros. Los medicamentos cuentan como recuperación.', 'Suboxone, methadone, Vivitrol and others. Medication counts as recovery.'],
-            ['sober_living', 'Un lugar sobrio para vivir mientras se reconstruye. No es tratamiento.', 'A sober place to live while you rebuild. Also called recovery housing. Not treatment itself.'],
+            ['sober_living', 'Un lugar sobrio para vivir mientras se reconstruye. No es tratamiento.', 'A substance-free place to live while you rebuild. Also called sober living. Not treatment itself.'],
           ].map(([k, e, n]) => <div className="lvl" key={k}><b>{LEVEL[L][k]}</b><p>{es ? e : n}</p></div>)}
         </div>
       </section>

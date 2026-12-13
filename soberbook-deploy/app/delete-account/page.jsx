@@ -70,7 +70,7 @@ export default function DeleteAccount() {
       <ul>
         <li>Your login and your email address</li>
         <li>Your handle, display name, photo and everything on your profile</li>
-        <li>Your sober date, your lifetime total, your pledges and your check-ins</li>
+        <li>Your recovery date, your lifetime total, your pledges and your check-ins</li>
         <li>Your posts and your replies</li>
         <li>Your messages, and the conversations they were in</li>
         <li>Your photos, videos and any music you posted — the files themselves, not just the links</li>

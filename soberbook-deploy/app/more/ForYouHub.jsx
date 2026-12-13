@@ -27,7 +27,8 @@ import BrandName from '../components/BrandName';
    ===================================================================== */
 
 const KEY = 'sb_fy_v1';       // { order:[ids], big:{id:bool}, hid:{id:true}, welcomed:true }
-const SEEN = 'sb_fy_seen';    // set on first open; the wall's nudge reads it
+const SEEN = 'sb_fy_seen';
+const FIRST = 6;    // set on first open; the wall's nudge reads it
 
 function load() {
   try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; }
@@ -47,6 +48,7 @@ export default function ForYouHub({ tools = [] }) {
   };
   const [st, setSt] = useState(defaults);
   const [editing, setEditing] = useState(false);
+  const [all, setAll] = useState(false);   // 13 Dec — six first, the rest on tap
 
   useEffect(() => {
     try { localStorage.setItem(SEEN, '1'); } catch { /* fine */ }
@@ -117,7 +119,7 @@ export default function ForYouHub({ tools = [] }) {
       )}
 
       <ul className="fy-grid">
-        {shown.map((id, n) => {
+        {(editing || all ? shown : shown.slice(0, FIRST)).map((id, n) => {
           const t = byId[id];
           const big = !!st.big[id];
           const cls = 'fy-tile' + (big ? ' big' : '') + (t.hot ? ' hot' : '');
@@ -144,6 +146,12 @@ export default function ForYouHub({ tools = [] }) {
           );
         })}
       </ul>
+      {!editing && !all && shown.length > FIRST && (
+        <button type="button" className="fy-arr" style={{ display: 'block', margin: '12px auto' }}
+                onClick={() => { setAll(true); track('foryou.see_all'); }}>
+          See all tools ({shown.length})
+        </button>
+      )}
 
       {hidden.length > 0 && (
         <div className="fy-hidden">

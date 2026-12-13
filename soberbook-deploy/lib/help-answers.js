@@ -82,7 +82,7 @@ export const HELP_ANSWERS = [
   },
   {
     id: 'date',
-    ask: ['change my sober date', 'wrong sober date', 'set my date',
+    ask: ['change my sober date', 'wrong sober date', 'change my recovery date', 'wrong recovery date', 'set my date',
           'my day count is wrong', 'i started over'],
     say: 'Open **You**, then **🌱 Your date** — it is the first thing on the page. '
        + 'You can move it whenever you need to, including backwards, and nobody is '
@@ -92,7 +92,7 @@ export const HELP_ANSWERS = [
   {
     id: 'daycount',
     ask: ['hide my day count', 'who can see my days', 'stop showing my days',
-          'hide how long ive been sober'],
+          'hide how long ive been sober', 'hide how long ive been in recovery'],
     say: 'Open **You**, then **👀 How you show up** — underneath the Open and '
        + 'Anonymous buttons there is **Who can see your day count**.',
     go: { href: '/me', label: 'Take me there' },

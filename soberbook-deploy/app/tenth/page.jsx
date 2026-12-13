@@ -33,7 +33,7 @@ import TenthStep from '../components/TenthStep';
    ===================================================================== */
 
 export const metadata = {
-  title: 'Your 10th step · Sober Book',
+  title: 'Daily reflection · Sober Book',
   /* Behind the login wall already, and noindex on top. This is the most
      private page in the app; it must never appear in a search result
      beside anybody's name. */
@@ -45,7 +45,7 @@ export default function TenthPage() {
     <>
       <div className="mast">
         <Link href="/wall" className="back" aria-label="Back to Home">&lsaquo;</Link>
-        <span className="lg">Your 10th step</span>
+        <span className="lg">Daily reflection</span>
       </div>
       <div className="pad">
         <TenthStep />

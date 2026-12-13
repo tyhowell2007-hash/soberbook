@@ -1,7 +1,7 @@
 import { base, lang } from '../../../lib/rm/server';
 import NearMe from '../NearMe';
 
-export const metadata = { title: 'Recovery housing', description: 'Sober living and Oxford Houses: a safe, sober place to live while you rebuild. MAT-friendly options.' };
+export const metadata = { title: 'Recovery housing', description: 'Recovery housing and Oxford Houses: a safe, substance-free place to live while you rebuild. Options that welcome people on MOUD.' };
 
 /* ⚠️ Oxford Houses (about 4,100) are not loaded yet: the old import
    tool broke when the Oxford House site changed. Until the next drop,
@@ -12,13 +12,13 @@ export default function Housing() {
   return (
     <div className="page">
       <div style={{ display: 'grid', gap: 10 }}><div className="eyebrow">{es ? 'Vivienda de recuperación' : 'Recovery housing'}</div>
-        <h1>{es ? 'Un lugar seguro y sobrio para vivir mientras se reconstruye' : 'A safe, sober place to live while you rebuild'}</h1>
-        <p className="lede">{es ? 'La vivienda no es tratamiento, y combina bien con él.' : 'Sober living homes and Oxford Houses. Housing isn’t treatment, and it pairs well with it.'}</p></div>
+        <h1>{es ? 'Un lugar seguro y sobrio para vivir mientras se reconstruye' : 'A safe, substance-free place to live while you rebuild'}</h1>
+        <p className="lede">{es ? 'La vivienda no es tratamiento, y combina bien con él.' : 'Recovery residences (sober living) and Oxford Houses. Housing isn’t treatment, and it pairs well with it.'}</p></div>
       <form className="search" action={`${b}/search`} method="get" role="search">
         <input name="near" placeholder={es ? 'Ciudad, estado o código postal' : 'Town, state or ZIP code'} aria-label="Town, state or ZIP code" />
         <input type="hidden" name="level" value="sober_living" />
         <NearMe action={`${b}/search`} label={es ? 'Cerca de mí' : 'Near me'} extra="&level=sober_living" />
-        <button className="rm-btn" type="submit">{es ? 'Buscar vivienda' : 'Find sober living'}</button>
+        <button className="rm-btn" type="submit">{es ? 'Buscar vivienda' : 'Find recovery housing'}</button>
       </form>
       <div className="grid2">
         <div className="card teal"><h3>{es ? '¿Toma Suboxone, metadona o Vivitrol?' : 'On Suboxone, methadone or Vivitrol?'}</h3><p>{es ? 'Algunas casas todavía rechazan a personas con medicamentos. Toda Oxford House acepta medicamentos por política nacional.' : 'Some houses still turn people away for it. Every Oxford House welcomes medication by national policy, so they’re a good place to start.'}</p></div>

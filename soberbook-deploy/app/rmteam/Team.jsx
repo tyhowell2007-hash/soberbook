@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { browserClient } from '../../lib/supabase-browser';
 import { cleanName, placePath } from '../../lib/rm/words';
 
-const FACT = { phone: 'Phone', website: 'Website', hours: 'Hours', mat_friendly: 'Welcomes people on medication (MAT)',
+const FACT = { phone: 'Phone', website: 'Website', hours: 'Hours', mat_friendly: 'Welcomes people on medication (MOUD)',
   takes_children: 'Takes parents with children', lgbtq_affirming: 'LGBTQ+ affirming', court_involved: 'Serves people from court or jail',
   walk_ins: 'Walk-ins', medicaid: 'Medicaid', languages: 'Languages', note: 'Note to the team (not published)' };
 const RESULT = { works: 'Works', wrong: 'Wrong number', disconnected: 'Disconnected', no_answer: 'No answer' };

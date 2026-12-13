@@ -75,7 +75,7 @@ export default async function Place({ params }) {
               <div className="row"><dt>{t('provider_rep', L)}</dt><dd style={{ borderLeft: '3px solid var(--gold)', paddingLeft: 10 }}>
                 {facts.hours && <span>{es ? 'Horario' : 'Hours'}: {facts.hours}</span>}
                 {facts.website && <span>{es ? 'Sitio web' : 'Website'}: {facts.website}</span>}
-                {facts.mat_friendly && <span>{es ? 'Acepta personas con medicamentos (MAT)' : 'Welcomes people on medication (MAT)'}: {facts.mat_friendly}</span>}
+                {facts.mat_friendly && <span>{es ? 'Acepta personas con medicamentos (MOUD)' : 'Welcomes people on medication (MOUD)'}: {facts.mat_friendly}</span>}
                 {facts.takes_children && <span>{es ? 'Acepta niños' : 'Takes parents with children'}: {facts.takes_children}</span>}
                 {facts.lgbtq_affirming && <span>LGBTQ+ {es ? 'afirmativo' : 'affirming'}: {facts.lgbtq_affirming}</span>}
                 {facts.court_involved && <span>{es ? 'Personas de la corte o cárcel' : 'Serves people coming from court or jail'}: {facts.court_involved}</span>}

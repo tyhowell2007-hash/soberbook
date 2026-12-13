@@ -22,19 +22,19 @@ import { browserClient } from '../../lib/supabase-browser';
 
 const FIELDS = [
   ['sets_me_off',   'What sets me off',
-   'People, places, times of day, feelings. Whatever is true.'],
-  ['early_signs',   'What it looks like starting',
+   'People, places, times of day, stress, money, sleep, conflict, feelings. Whatever is true.'],
+  ['early_signs',   'What it looks like when I start to slip',
    'The things you notice a day or two before. Snapping at people, not eating, going quiet.'],
   ['what_works',    'What actually works',
    'The stuff that has genuinely worked before — not what should work.'],
-  ['who_to_call',   'Who I can call',
+  ['who_to_call',   'Who I can call or text',
    'Names and numbers. Nobody here is told they are on this list.'],
   ['why_im_here',   'Why I’m doing this',
    'The real reason, in your words.'],
   ['halt',          'Hungry, angry, lonely, tired',
    'Which one gets you, and what to do about that one.'],
-  ['if_it_happens', 'If it happens anyway',
-   'What you want the next morning to look like. Written now, while it is easy to be kind about it.'],
+  ['if_it_happens', 'If it goes badly anyway',
+   'A return to use, a panic attack, a blowup, a lost day. What you want the next morning to look like. Written now, while it is easy to be kind about it.'],
 ];
 
 /* 🔴 SIX, AND THE CAP IS ENFORCED IN THE DATABASE TOO (0147). This
@@ -169,9 +169,9 @@ export default function PlanForm({ initial }) {
             get finished, and the one /now puts in front of somebody at
             3am. See plan.css for why it has its own Save. */}
         <div className="pn-steps">
-          <label className="pn-lbl" htmlFor="pn-s0">When a craving hits, do this</label>
+          <label className="pn-lbl" htmlFor="pn-s0">When a hard moment hits, do this</label>
           <p className="pn-hint">
-            A few short things that work for you, in the order you&apos;d do them.
+            A craving, a panic, a bad night, a fight, a scary thought. A few short things that work for you, in the order you&apos;d do them.
             These go at the top of Right now — so on a bad night you start at
             number one instead of deciding anything.
           </p>

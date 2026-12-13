@@ -26,12 +26,12 @@ export const LEVEL = {
   en: {
     detox: 'Detox', residential: 'Live-in treatment', php: 'Day treatment',
     iop: 'Intensive outpatient', outpatient: 'Outpatient', individual_therapy: 'Therapy',
-    medication_assisted: 'Medication (MAT)', sober_living: 'Sober living',
+    medication_assisted: 'Medication (MOUD)', sober_living: 'Recovery housing',
   },
   es: {
     detox: 'Desintoxicación', residential: 'Tratamiento residencial', php: 'Tratamiento de día',
     iop: 'Ambulatorio intensivo', outpatient: 'Ambulatorio', individual_therapy: 'Terapia',
-    medication_assisted: 'Medicamentos (MAT)', sober_living: 'Vivienda sobria',
+    medication_assisted: 'Medicamentos (MOUD)', sober_living: 'Vivienda de recuperación',
   },
 };
 

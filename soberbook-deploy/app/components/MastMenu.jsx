@@ -54,7 +54,8 @@ const GROUPS = [
     items: [
       { href: '/checkin',   label: 'Check in',        sub: 'How you’re doing today' },
       { href: '/gratitude', label: 'Gratitude',       sub: 'One good thing' },
-      { href: '/tenth',     label: 'Tenth step',      sub: 'Look back at your day' },
+      { href: '/tenth',     label: 'Daily reflection', sub: 'Look back at your day' },
+      { href: '/readings',  label: 'Daily readings',  sub: 'Wisdom from many faiths' },
       { href: '/plan',      label: 'Your safety plan',sub: 'What to do on a hard day' },
       { href: '/share',     label: 'Share my profile', sub: 'Your QR code and link' },
       { href: '/resume',    label: '📝 Resume builder', sub: 'Free, professional, ready in minutes' },
@@ -66,9 +67,7 @@ const GROUPS = [
       /* ⛪ kept on the row. It came off the bottom bar on 20 Sept; the
          icon was Ty's call and travels with the label. */
       { href: '/quiet',     label: '🪞 Reflections',  sub: 'No advice, no fixing' },
-      { href: '/readings',  label: 'Daily readings',  sub: 'Something to read' },
       { href: '/library',   label: '📚 The Library',  sub: 'Free books and guides' },
-      { href: '/spaces',    label: '🔒 Private spaces', sub: 'Members-only rooms' },
       { href: '/resources', label: '◆ Ask Sage',      sub: 'Answers, any time' },
     ],
   },

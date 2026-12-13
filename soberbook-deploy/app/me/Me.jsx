@@ -583,7 +583,7 @@ export default function Me({ email, profile, initialAvatarUrl,
       <p className="sincerow">
         <button type="button" className="sincelink" disabled={busy}
                 onClick={() => setLifeAsk(lifeAsk === 'open' ? 'closed' : 'open')}>
-          {lifetime > 0 ? 'edit this number' : 'were you sober before you got here?'}
+          {lifetime > 0 ? 'edit this number' : 'were you already in recovery before you got here?'}
         </button>
       </p>
 
@@ -603,7 +603,7 @@ export default function Me({ email, profile, initialAvatarUrl,
                     phone is a fiddly target and type=number lets people
                     paste "e" and "-". */}
                 <input inputMode="numeric" value={val} disabled={busy}
-                       aria-label={lab + ' you were already sober'}
+                       aria-label={lab + ' you were already in recovery'}
                        onChange={(e) => set(e.target.value.replace(/[^0-9]/g, '').slice(0, 4))} />
               </label>
             ))}
@@ -929,7 +929,7 @@ export default function Me({ email, profile, initialAvatarUrl,
             other headings is the same shape as every other bug tonight —
             the thing that matters sitting below the thing that doesn't. */}
         <Section title="🌱 Your date" tint="acid" open>
-          <label htmlFor="sd-m">Sober since</label>
+          <label htmlFor="sd-m">In recovery since</label>
           <DatePick value={since || today} disabled={busy} idPrefix="sd"
                     onChange={(v) => { setSince(v); setReset('no'); }} />
           <p className="hint">

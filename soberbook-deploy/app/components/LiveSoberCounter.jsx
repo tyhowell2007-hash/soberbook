@@ -73,10 +73,10 @@ export default function LiveSoberCounter({ days, secsIntoDay = null, next = null
   const R = 24, C = 2 * Math.PI * R;
 
   return (
-    <section className={styles.sc} aria-label="Time sober">
+    <section className={styles.sc} aria-label="Time in recovery">
       <div className={styles.head}>
         <span className={styles.live}><i className={styles.dot} aria-hidden="true" />
-          {ticking ? 'Sober right now' : 'Sober'}</span>
+          {ticking ? 'In recovery right now' : 'In recovery'}</span>
         <span className={styles.dayword}>Day {(t.d + 1).toLocaleString()}</span>
       </div>
 

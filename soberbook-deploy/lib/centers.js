@@ -32,8 +32,8 @@ const LEVEL = {
      slate — so this is the filter people will reach for first. The
      source's own matFriendly boolean is FALSE on all 19,490 rows; this
      code is the true signal, on 9,187. Never read that boolean. */
-  medication_assisted: 'Medication (MAT)',
-  sober_living:        'Sober living',
+  medication_assisted: 'Medication (MOUD)',
+  sober_living:        'Recovery housing',
 };
 
 const SPECIALTY = {
@@ -58,8 +58,8 @@ export const certs   = (a) => (a || []).map((c) => CERT[c]).filter(Boolean);
 /* The filter row. Kept here rather than in the component so the labels
    and the database parameter names can never drift apart. */
 export const FILTERS = [
-  { key: 'mat',      label: 'Medication (MAT)', arg: 'p_mat' },
-  { key: 'housing',  label: 'Sober living',     arg: 'p_housing' },
+  { key: 'mat',      label: 'Medication (MOUD)', arg: 'p_mat' },
+  { key: 'housing',  label: 'Recovery housing',     arg: 'p_housing' },
   { key: 'medicaid', label: 'Medicaid',         arg: 'p_medicaid' },
   { key: 'sliding',  label: 'Sliding scale',    arg: 'p_sliding' },
 ];

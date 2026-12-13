@@ -20,7 +20,7 @@ export default function StartHere() {
     ['moms', 'Pregnant or a new mom', ['Programs that take federal treatment money must give pregnant women priority for admission.', 'Medication like buprenorphine or methadone is recommended in pregnancy for opioid use. Ask your doctor.', 'Look for “Program for pregnant & new moms.”'], `${b}/search?prog=pregnant_postpartum`, 'Programs for moms'],
     ['veterans', 'Veterans', ['Veterans Crisis Line: dial 988, then press 1.', 'VA clinics offer outpatient treatment and medication. Search near you.', 'Look for “Program for veterans.”'], `${b}/search?prog=veterans`, 'Programs for veterans'],
     ['reentry', 'Leaving jail or prison', ['Tolerance drops fast inside. The first weeks out carry the highest overdose risk. Carry Narcan.', 'Ask before release about restarting Medicaid and medication.', 'Some programs serve people coming from court or jail. Call and ask.'], `${b}/narcan`, 'Get Narcan'],
-    ['medication', 'On medication', ['Suboxone, methadone and Vivitrol count as recovery.', 'Filter for programs that offer medication (MAT).', 'Some sober houses still turn people away for it. Every Oxford House welcomes it.'], `${b}/search?level=medication_assisted`, 'Programs with medication (MAT)'],
+    ['medication', 'On medication', ['Suboxone, methadone and Vivitrol count as recovery.', 'Filter for programs that offer medication (MOUD).', 'Some recovery houses still turn people away for it. Every Oxford House welcomes it.'], `${b}/search?level=medication_assisted`, 'Programs with medication (MOUD)'],
   ];
   return (
     <div className="page">

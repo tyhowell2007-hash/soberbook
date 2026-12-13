@@ -46,7 +46,7 @@ export const PATH_GROUPS = [
   { e: '🧠', n: 'Not twelve step',     i: ['SMART Recovery','LifeRing','Women for Sobriety','SOS','Recovery Dharma','Refuge Recovery'] },
   { e: '🙏', n: 'Faith',               i: ['Celebrate Recovery','Church','Wellbriety','Millati Islami','Jewish recovery','My own faith'] },
   { e: '💊', n: 'Medication',          i: ['Suboxone','Methadone','Vivitrol','Sublocade','Naltrexone','Antabuse'] },
-  { e: '🏥', n: 'Treatment & support', i: ['Therapy','IOP / outpatient','Rehab','Sober living','Peer support','Drug court','Harm reduction'] },
+  { e: '🏥', n: 'Treatment & support', i: ['Therapy','IOP / outpatient','Rehab','Recovery housing','Peer support','Drug court','Harm reduction'] },
   { e: '🏃', n: 'Every day',           i: ['Meditation','The gym','Running','Music','Service work','My family','Doing it on my own'] },
 ];
 
