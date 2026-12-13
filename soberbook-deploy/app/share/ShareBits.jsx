@@ -37,10 +37,10 @@ export default function ShareBits({ me, svg, url, label }) {
   };
   const share = async () => {
     if (!(await ensureOn())) return;
-    if (navigator.share) { try { await navigator.share({ title: 'My Sober Book', url }); } catch {} }
+    if (navigator.share) { try { await navigator.share({ title: 'My Recovery Belongs', url }); } catch {} }
     else copy();
   };
-  const text = `sms:?&body=${encodeURIComponent('Here’s me on Sober Book: ' + url)}`;
+  const text = `sms:?&body=${encodeURIComponent('Here’s me on Recovery Belongs: ' + url)}`;
 
   const name = me.name || '@' + me.handle;
   const day = showDay && me.day_public ? dayLine(me.days) : null;

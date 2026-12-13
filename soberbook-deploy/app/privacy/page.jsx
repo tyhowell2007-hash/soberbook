@@ -21,8 +21,8 @@ import BrandName from '../components/BrandName';
    ===================================================================== */
 
 export const metadata = {
-  title: 'Privacy — Sober Book',
-  description: 'What Sober Book collects, what it never collects, and how to leave.',
+  title: 'Privacy — Recovery Belongs',
+  description: 'What Recovery Belongs collects, what it never collects, and how to leave.',
 };
 
 export default function Privacy() {

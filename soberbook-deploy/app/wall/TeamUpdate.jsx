@@ -28,7 +28,7 @@ export default function TeamUpdate({ update }) {
   if (!body) return null;
 
   return (
-    <article className="tupd" aria-label="Update from the Sober Book team">
+    <article className="tupd" aria-label="Update from the Recovery Belongs team">
       <div className="tutag">
         <span className="tupin" aria-hidden="true">📌</span>
         <span>From the team</span>
@@ -53,7 +53,7 @@ export default function TeamUpdate({ update }) {
                 company wore the same mark, "verified" would stop meaning
                 a person we checked. */}
             <svg className="tuseal" viewBox="0 0 24 24" role="img"
-                 aria-label="Official Sober Book account">
+                 aria-label="Official Recovery Belongs account">
               <title>Official</title>
               <circle cx="12" cy="12" r="11" />
               <path d="M7 12.4l3.3 3.3L17.3 8.5" />

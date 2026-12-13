@@ -103,7 +103,7 @@ import BetaTracker from './components/BetaTracker';
 import RightMoment from './components/RightMoment';
 
 export const metadata = {
-  title: 'Sober Book',
+  title: 'Recovery Belongs',
   description: 'You never have to explain yourself here.',
 
   /* Next.js finds app/manifest.js on its own and links it from here. */
@@ -116,7 +116,7 @@ export const metadata = {
        with the address bar showing, which is exactly the thing people
        install an app to get away from. */
     capable: true,
-    title: 'Sober Book',
+    title: 'Recovery Belongs',
     /* 'default' keeps the black-on-white status bar. Not
        'black-translucent' — that draws the page UNDER the clock and
        battery, and the masthead would sit behind them. */

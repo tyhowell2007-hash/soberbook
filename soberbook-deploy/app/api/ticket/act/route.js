@@ -28,9 +28,9 @@ async function tell(admin, t, words) {
   } else if (t.contact_email) {
     await sendMail({
       to: t.contact_email,
-      subject: `Your Sober Book ticket ${ticketNo(t.num)}`,
-      text: `${words}\n\n— Sober Book\nhello@soberbook.app`,
-      html: `<p>${words.replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]))}</p><p>— Sober Book<br>hello@soberbook.app</p>`,
+      subject: `Your Recovery Belongs ticket ${ticketNo(t.num)}`,
+      text: `${words}\n\n— Recovery Belongs\nhello@soberbook.app`,
+      html: `<p>${words.replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]))}</p><p>— Recovery Belongs<br>hello@soberbook.app</p>`,
     });
   }
 }

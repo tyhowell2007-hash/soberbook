@@ -74,7 +74,7 @@ export async function POST(req) {
         if (!data?.user?.email) continue;
         await sendMail({
           to: data.user.email,
-          subject: 'Take-down request on Sober Book (48-hour clock)',
+          subject: 'Take-down request on Recovery Belongs (48-hour clock)',
           text: 'Someone asked us to remove a private image of them. The TAKE IT DOWN Act gives us 48 hours.\n\nOpen the queue: https://soberbook.app/admin',
           html: '<p><strong>Someone asked us to remove a private image of them.</strong> The TAKE IT DOWN Act gives us 48 hours.</p><p><a href="https://soberbook.app/admin">Open the queue</a></p>',
         });
@@ -86,8 +86,8 @@ export async function POST(req) {
     await sendMail({
       to: email,
       subject: 'We got your request',
-      text: 'We received your request to remove an image. We act within 48 hours and will email you when it’s done.\n\n— Sober Book\nhello@soberbook.app',
-      html: '<p>We received your request to remove an image. We act within 48 hours and will email you when it’s done.</p><p>— Sober Book<br>hello@soberbook.app</p>',
+      text: 'We received your request to remove an image. We act within 48 hours and will email you when it’s done.\n\n— Recovery Belongs\nhello@soberbook.app',
+      html: '<p>We received your request to remove an image. We act within 48 hours and will email you when it’s done.</p><p>— Recovery Belongs<br>hello@soberbook.app</p>',
     });
   } catch { /* fine */ }
 

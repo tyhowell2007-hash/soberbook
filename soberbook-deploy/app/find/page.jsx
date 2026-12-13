@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Wordmark from '../components/Wordmark';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Find someone — Sober Book' };
+export const metadata = { title: 'Find someone — Recovery Belongs' };
 
 export default function FindPage() {
   return (

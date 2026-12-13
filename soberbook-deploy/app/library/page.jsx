@@ -9,7 +9,7 @@ import LibraryList from './LibraryList';
    read here; AA, NA and government titles open from the publisher's
    own free page. See books.js for why the line sits where it does.
    ===================================================================== */
-export const metadata = { title: 'The Library · Sober Book' };
+export const metadata = { title: 'The Library · Recovery Belongs' };
 
 export default function LibraryPage() {
   return (

@@ -33,7 +33,7 @@ import TenthStep from '../components/TenthStep';
    ===================================================================== */
 
 export const metadata = {
-  title: 'Your 10th step · Sober Book',
+  title: 'Your 10th step · Recovery Belongs',
   /* Behind the login wall already, and noindex on top. This is the most
      private page in the app; it must never appear in a search result
      beside anybody's name. */

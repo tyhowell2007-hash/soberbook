@@ -55,7 +55,7 @@ export default function ArtistStrip() {
   }
 
   return (
-    <section className="art-strip" aria-label="Artists on Sober Book">
+    <section className="art-strip" aria-label="Artists on Recovery Belongs">
       <div className="art-band">
         <span>♪ Artists on <BrandName /></span>
         <button type="button" className="art-hide" onClick={hide}>Hide</button>

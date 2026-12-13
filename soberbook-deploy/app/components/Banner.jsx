@@ -105,8 +105,8 @@ export default function Banner({ page, kind = 'any' }) {
 
   if (b.kind === 'partner') {
     return (
-      <aside ref={box} className={'bnr bnr-partner bnr-at-' + page} aria-label={'From a Sober Book partner: ' + (b.partner_name || b.title)}>
-        <div className="bnr-lab">From a Sober Book partner</div>
+      <aside ref={box} className={'bnr bnr-partner bnr-at-' + page} aria-label={'From a Recovery Belongs partner: ' + (b.partner_name || b.title)}>
+        <div className="bnr-lab">From a Recovery Belongs partner</div>
         <button type="button" className="bnr-hide" onClick={() => setAsking((v) => !v)} aria-expanded={asking}>Hide this ✕</button>
         <div className="bnr-pr">
           {b.logo_url

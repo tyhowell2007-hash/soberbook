@@ -50,7 +50,7 @@ export default function OpenInBrowser() {
   const browser = where === 'ios' ? 'Safari' : 'Chrome';
   return (
     <div className="oib" role="region" aria-label={'Open in ' + browser}>
-      <b>Open Sober Book in {browser}</b>
+      <b>Open Recovery Belongs in {browser}</b>
       <p>This app’s browser won’t keep you signed in. {browser} will.</p>
       <button type="button" className="oib-go" onClick={go}>Open in {browser}</button>
       {tried ? (

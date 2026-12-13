@@ -63,7 +63,7 @@ const FOOT = [
   { href: '/support', label: 'Support' },
 ];
 
-export const metadata = { title: 'For You · Sober Book' };
+export const metadata = { title: 'For You · Recovery Belongs' };
 
 export default function ForYouPage() {
   return (
@@ -72,13 +72,13 @@ export default function ForYouPage() {
         <Link href="/wall" className="back" aria-label="Back to the wall">←</Link>
         <span className="lg">for you</span>
       </div>
-      <div className="bar">Everything Sober Book offers, in one place</div>
+      <div className="bar">Everything Recovery Belongs offers, in one place</div>
       <div className="pad fy-pad">
         <CrisisRow />
         {/* 0206 — Beta Lab, testers only (renders nothing for everyone else). */}
         <BetaRow />
         <ForYouHub tools={TOOLS} />
-        <nav className="fy-foot" aria-label="About Sober Book">
+        <nav className="fy-foot" aria-label="About Recovery Belongs">
           {FOOT.map((f) => <Link key={f.href} href={f.href}>{f.label}</Link>)}
         </nav>
         <Banner page="more" />

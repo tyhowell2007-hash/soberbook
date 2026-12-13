@@ -361,7 +361,7 @@ export default function Artist({ initial, handle, look = null, face = null,
       </label>
       <label htmlFor="ap">How we can tell the accounts are really yours
         <textarea id="ap" rows={2} maxLength={300} value={proof} onChange={(e) => setProof(e.target.value)}
-                  placeholder='e.g. "I posted Sober Book ✓ on my Instagram story today"' />
+                  placeholder='e.g. "I posted Recovery Belongs ✓ on my Instagram story today"' />
       </label>
       <label className="art-check" htmlFor="aa">
         <input id="aa" type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
