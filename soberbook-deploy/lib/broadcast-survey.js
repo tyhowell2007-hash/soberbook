@@ -80,7 +80,7 @@ export function surveyEmail({ optoutUrl, memberCount }) {
   const text = [
     'Hey —',
     '',
-    'Recovery Belongs is about a month old. It is not a company — it is three of',
+    'Sober Book is about a month old. It is not a company — it is three of',
     'us building it at night, and a fair amount of it is guesswork.',
     '',
     knowBetter,
@@ -108,7 +108,7 @@ export function surveyEmail({ optoutUrl, memberCount }) {
   const html = `
 <div style="font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#1C2320;max-width:520px;margin:0 auto;padding:8px 4px;">
   <p style="margin:0 0 16px;">Hey &mdash;</p>
-  <p style="margin:0 0 16px;">Recovery Belongs is about a month old. It isn&rsquo;t a company &mdash; it&rsquo;s three of us building it at night, and a fair amount of it is guesswork.</p>
+  <p style="margin:0 0 16px;">Sober Book is about a month old. It isn&rsquo;t a company &mdash; it&rsquo;s three of us building it at night, and a fair amount of it is guesswork.</p>
   <p style="margin:0 0 16px;">${knowBetter.replace(/'/g, '&rsquo;')}</p>
   <p style="margin:0 0 20px;">So we&rsquo;re asking. A few quick questions, nothing tied to your name:</p>
   <p style="margin:0 0 22px;">

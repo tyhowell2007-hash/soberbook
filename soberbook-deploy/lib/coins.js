@@ -21,7 +21,7 @@
 export const COINS = [
   { kind: 'support',  name: 'I see you',    metal: 'bronze', picture: 'Hands around a flame' },
   { kind: 'strength', name: 'Keep going',   metal: 'silver', picture: 'A trail up the hill' },
-  { kind: 'proud',    name: 'Proud of you', metal: 'gold',   picture: 'The Recovery Belongs sunrise' },
+  { kind: 'proud',    name: 'Proud of you', metal: 'gold',   picture: 'The Sober Book sunrise' },
   { kind: 'metoo',    name: 'Me too',       metal: 'green',  picture: 'Two rings, linked' },
 ];
 

@@ -26,7 +26,7 @@ const ENDPOINT = 'https://api.resend.com/emails';
    or the DKIM signature won't match the domain and the mail goes to
    spam — which is precisely the 18-day silent failure that ended on
    26 Aug, when this was Ty's personal Gmail. */
-const FROM = 'Recovery Belongs <hello@soberbook.app>';
+const FROM = 'Sober Book <hello@soberbook.app>';
 
 /**
  * Send one email. Returns { ok, id, error } and NEVER throws.
@@ -125,7 +125,7 @@ export function answeredEmail({ optoutUrl, kind }) {
     <tr><td align="center">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:420px;background:#F7FAF8;border:1px solid #DCE7E1;border-radius:12px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
         <tr><td style="background:#1B6B4A;padding:18px 22px;">
-          <span style="color:#ffffff;font-size:15px;font-weight:600;">Recovery Belongs</span>
+          <span style="color:#ffffff;font-size:15px;font-weight:600;">Sober Book</span>
         </td></tr>
         <tr><td style="padding:24px 22px;">
           <p style="margin:0 0 14px;font-size:17px;color:#0F3D2A;font-weight:600;">${lead}</p>

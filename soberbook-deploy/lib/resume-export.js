@@ -35,7 +35,7 @@ export async function makePdf(r) {
   const t = THEMES[r.look] || THEMES.modern;
   const doc = await PDFDocument.create();
   doc.setTitle(`${clean(r.name) || 'Resume'} - Resume`);
-  doc.setCreator('Recovery Belongs');
+  doc.setCreator('Sober Book');
   const F = t.serif
     ? { reg: await doc.embedFont(StandardFonts.TimesRoman), bold: await doc.embedFont(StandardFonts.TimesRomanBold), it: await doc.embedFont(StandardFonts.TimesRomanItalic) }
     : { reg: await doc.embedFont(StandardFonts.Helvetica), bold: await doc.embedFont(StandardFonts.HelveticaBold), it: await doc.embedFont(StandardFonts.HelveticaOblique) };

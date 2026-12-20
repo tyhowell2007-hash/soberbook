@@ -45,7 +45,7 @@ export const INVITE_URL = 'https://soberbook.app/?i=1';
    somebody's phone may be read over their shoulder, by a partner, a
    parent or a boss. It says what the place is and nothing about them. */
 export const INVITE_TEXT =
-  'Recovery Belongs — somewhere to talk without doing the explaining first. Free, and you can be anonymous.';
+  'Sober Book — somewhere to talk without doing the explaining first. Free, and you can be anonymous.';
 
 /**
  * Hand the invite to whatever the phone uses to talk to people.

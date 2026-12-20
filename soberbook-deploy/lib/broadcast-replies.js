@@ -103,7 +103,7 @@ export function repliesEmail({ optoutUrl }) {
     'Thank you, genuinely. Glad you are here.',
     '',
     'Ty',
-    'CEO, Recovery Belongs',
+    'CEO, Sober Book',
     'soberbook.app',
     '',
     '(Fourth email like this one — more than I said there would be. It goes',
@@ -125,7 +125,7 @@ export function repliesEmail({ optoutUrl }) {
   </p>
   <p style="margin:0 0 18px;">Replies and messages only, if you want them. Nothing else, ever &mdash; no reminders, no streaks, no nudges to come back.</p>
   <p style="margin:0 0 20px;">Thank you, genuinely. Glad you&rsquo;re here.</p>
-  <p style="margin:0 0 18px;">Ty<br><span style="color:#63716A;font-size:14.5px;">CEO, Recovery Belongs</span><br><a href="https://soberbook.app" style="color:#256F4C;">soberbook.app</a></p>
+  <p style="margin:0 0 18px;">Ty<br><span style="color:#63716A;font-size:14.5px;">CEO, Sober Book</span><br><a href="https://soberbook.app" style="color:#256F4C;">soberbook.app</a></p>
   <p style="margin:0;font-size:13px;color:#63716A;border-top:1px solid #DCE7E1;padding-top:14px;">
     Fourth email like this one &mdash; more than I said there&rsquo;d be. It goes quiet again now.
     <a href="${optoutUrl}" style="color:#63716A;">Stop all emails</a>.
