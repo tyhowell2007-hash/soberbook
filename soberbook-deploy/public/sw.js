@@ -208,7 +208,7 @@ self.addEventListener('push', (event) => {
              : 'Somebody answered you.';
 
   event.waitUntil(
-    self.registration.showNotification('Recovery Belongs', {
+    self.registration.showNotification('Sober Book', {
       body,
       icon: '/icon-192.png',
       badge: '/icon-192.png',
