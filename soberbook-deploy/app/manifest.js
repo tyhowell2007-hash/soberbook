@@ -8,7 +8,7 @@
 
 export default function manifest() {
   return {
-    name: 'Recovery Belongs',
+    name: 'Sober Book',
 
     /* ⚠️ SHORT NAME IS THE ONE UNDER THE ICON, and phones truncate hard
        — roughly 12 characters before it turns into an ellipsis. "Sober
@@ -20,7 +20,7 @@ export default function manifest() {
        they add it — the welcome copy says so. They cannot change the
        picture, which is why the picture was his call and not a default
        I picked quietly. */
-    short_name: 'Recovery Belongs',
+    short_name: 'Sober Book',
 
     description:
       'A place for people in recovery. You never have to explain yourself here.',

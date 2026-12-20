@@ -4,7 +4,7 @@ import { serverClient } from '../../../lib/supabase-server';
 import Banners from './Banners';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Banner test · Recovery Belongs' };
+export const metadata = { title: 'Banner test · Sober Book' };
 
 /* =====================================================================
    /admin/banners — Jesse's banner test (0208, 20 Nov 2026).

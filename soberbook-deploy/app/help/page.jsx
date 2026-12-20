@@ -5,7 +5,7 @@ import Wordmark from '../components/Wordmark';
 import BrandName from '../components/BrandName';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'If you need somebody — Recovery Belongs' };
+export const metadata = { title: 'If you need somebody — Sober Book' };
 
 /* =====================================================================
    THE PAGE OF THINGS THAT AREN'T US.

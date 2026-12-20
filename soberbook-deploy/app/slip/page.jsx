@@ -6,7 +6,7 @@ import { serverClient } from '../../lib/supabase-server';
 import SlipView from './SlipView';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Meeting slips · Recovery Belongs' };
+export const metadata = { title: 'Meeting slips · Sober Book' };
 
 /* =====================================================================
    /slip — MY MEETING SLIPS.  9 Nov 2026 (0203_meeting_slips).

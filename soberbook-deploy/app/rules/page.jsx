@@ -65,9 +65,9 @@ import BrandName from '../components/BrandName';
    ===================================================================== */
 
 export const metadata = {
-  title: 'The rules here — Recovery Belongs',
+  title: 'The rules here — Sober Book',
   description:
-    'The rules for Recovery Belongs: what this place is for, what gets an account removed, how to report and block, and what we cannot do.',
+    'The rules for Sober Book: what this place is for, what gets an account removed, how to report and block, and what we cannot do.',
 };
 
 export default function Rules() {

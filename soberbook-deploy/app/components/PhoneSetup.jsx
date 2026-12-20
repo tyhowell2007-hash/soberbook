@@ -62,7 +62,7 @@ const STEPS = [
   { t: 'Tap Share', s: 'Halfway down the menu. Not “Add to Bookmarks”.' },
   { t: 'Tap View More', s: 'Bottom row, far right.' },
   { t: 'Tap Add to Home Screen', s: 'Scroll down a little, it’s under Find on Page. Not “Bookmarks”. Then tap Add.' },
-  { t: 'Open Recovery Belongs from your home screen', s: 'The icon sits with your other apps. Don’t see it? Swipe left to your last page.' },
+  { t: 'Open Sober Book from your home screen', s: 'The icon sits with your other apps. Don’t see it? Swipe left to your last page.' },
 ];
 
 function StepPic({ n }) {
@@ -85,7 +85,7 @@ function StepPic({ n }) {
   return (
     <div className="ps-pic ps-home">
       <div className="ps-grid">{Array.from({ length: 7 }).map((_, i) => <i key={i} />)}
-        <span className="ps-app"><img src="/icon-192.png" alt="" />Recovery Belongs</span></div>
+        <span className="ps-app"><img src="/icon-192.png" alt="" />Sober Book</span></div>
     </div>
   );
 }
@@ -191,9 +191,9 @@ export default function PhoneSetup() {
       close('sb_home_next', 30);
     };
     return (
-      <div className="ps-sheet" role="dialog" aria-label="Put Recovery Belongs on your home screen">
+      <div className="ps-sheet" role="dialog" aria-label="Put Sober Book on your home screen">
         <div className="ps-hd"><img src="/icon-192.png" alt="" /><b className="ps-big">Get a buzz when someone answers you</b></div>
-        <p className="ps-sub">Put Recovery Belongs on your home screen. One tap.</p>
+        <p className="ps-sub">Put Sober Book on your home screen. One tap.</p>
         <button type="button" className="ps-go" onClick={install}>Put it on my home screen</button>
         <button type="button" className="ps-no" onClick={() => close('sb_home_next', 30)}>Not now</button>
       </div>
@@ -203,14 +203,14 @@ export default function PhoneSetup() {
   if (mode === 'guide') {
     return (
       <>
-        <div className="ps-guide" role="note" aria-label="Add Recovery Belongs to your home screen">
+        <div className="ps-guide" role="note" aria-label="Add Sober Book to your home screen">
           <b>5 steps · skip “Bookmarks”</b>
           <ol>
             <li><em>1</em>Tap the lines<small>☰</small></li>
             <li><em>2</em>Tap Share<small>⇪</small></li>
             <li><em>3</em>Tap View More<small>⌄</small></li>
             <li><em>4</em>Scroll down, tap Add to Home Screen<small>⊞</small></li>
-            <li><em>5</em>Open Recovery Belongs from your home screen<small>📱</small></li>
+            <li><em>5</em>Open Sober Book from your home screen<small>📱</small></li>
           </ol>
           <button type="button" className="ps-x" aria-label="Close" onClick={() => close()}>✕</button>
         </div>
@@ -223,7 +223,7 @@ export default function PhoneSetup() {
     const ready = n === 6;
     const st = STEPS[n - 1];
     return (
-      <div className="ps-sheet" role="dialog" aria-label="Put Recovery Belongs on your home screen">
+      <div className="ps-sheet" role="dialog" aria-label="Put Sober Book on your home screen">
         <div className="ps-prog"><i style={{ width: (ready ? 100 : n * 20) + '%' }} /></div>
         <div className="ps-stepn">{ready ? 'ALL SET' : `STEP ${n} OF 5`}</div>
         <b className="ps-big">{ready ? 'That’s it. Ready?' : st.t}</b>
@@ -239,9 +239,9 @@ export default function PhoneSetup() {
 
   // the card
   return (
-    <div className="ps-sheet" role="dialog" aria-label="Put Recovery Belongs on your home screen">
+    <div className="ps-sheet" role="dialog" aria-label="Put Sober Book on your home screen">
       <div className="ps-hd"><img src="/icon-192.png" alt="" /><b className="ps-big">Get a buzz when someone answers you</b></div>
-      <p className="ps-sub">Put Recovery Belongs on your home screen. Takes 20 seconds.</p>
+      <p className="ps-sub">Put Sober Book on your home screen. Takes 20 seconds.</p>
       <button type="button" className="ps-go" onClick={() => { setN(1); setMode('steps'); }}>Show me how</button>
       <button type="button" className="ps-no" onClick={() => close('sb_home_next', 30)}>Not now</button>
     </div>

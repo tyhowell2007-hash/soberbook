@@ -22,9 +22,9 @@ async function load(handle) {
 
 export async function generateMetadata({ params }) {
   const c = await load(params.handle);
-  if (!c) return { title: 'Recovery Belongs', robots: { index: false } };
+  if (!c) return { title: 'Sober Book', robots: { index: false } };
   const n = c.name || '@' + c.handle;
-  return { title: `${n} on Recovery Belongs`, description: 'A recovery community where you never have to explain yourself.',
+  return { title: `${n} on Sober Book`, description: 'A recovery community where you never have to explain yourself.',
            robots: { index: false, follow: false } };
 }
 
@@ -35,9 +35,9 @@ export default async function Card({ params }) {
       <div className="shc">
         <div className="shoff">
           <b>This card isn’t shared right now.</b>
-          <p>Recovery Belongs is a recovery community where you never have to explain yourself.</p>
+          <p>Sober Book is a recovery community where you never have to explain yourself.</p>
         </div>
-        <a className="shjoin" href="/login">Join Recovery Belongs</a>
+        <a className="shjoin" href="/login">Join Sober Book</a>
       </div>
     );
   }
@@ -53,9 +53,9 @@ export default async function Card({ params }) {
         <div className="shqr" dangerouslySetInnerHTML={{ __html: svg }} />
         <span className="shurl">{cardLabel(c.handle)}</span>
       </div>
-      <a className="shjoin" href={`/u/${c.handle}`}>Open in Recovery Belongs</a>
-      <a className="shjoin shghost" href="/login">New here? Join Recovery Belongs</a>
-      <p className="shfine">Recovery Belongs is a recovery community. Posts stay inside the app. You only see what {c.name || '@' + c.handle} chose to share.</p>
+      <a className="shjoin" href={`/u/${c.handle}`}>Open in Sober Book</a>
+      <a className="shjoin shghost" href="/login">New here? Join Sober Book</a>
+      <p className="shfine">Sober Book is a recovery community. Posts stay inside the app. You only see what {c.name || '@' + c.handle} chose to share.</p>
     </div>
   );
 }

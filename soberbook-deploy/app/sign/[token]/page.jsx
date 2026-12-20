@@ -6,7 +6,7 @@ import { serverClient } from '../../../lib/supabase-server';
 import SignView from './SignView';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Sign a meeting slip · Recovery Belongs', robots: { index: false } };
+export const metadata = { title: 'Sign a meeting slip · Sober Book', robots: { index: false } };
 
 /* =====================================================================
    /sign/<code> — THE CHAIR'S SIDE.  9 Nov 2026 (0203).

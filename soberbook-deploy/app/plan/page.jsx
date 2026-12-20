@@ -23,7 +23,7 @@ export const dynamic = 'force-dynamic';
    ===================================================================== */
 
 export const metadata = {
-  title: 'Your plan · Recovery Belongs',
+  title: 'Your plan · Sober Book',
   robots: { index: false, follow: false },
 };
 

@@ -24,7 +24,7 @@ const G = [
   ]],
   ['Apps and communities (not medical treatment)', [
     ['Sunnyside', 'A coaching app for drinking less. No doctors, no medication.', 'https://www.sunnyside.co'],
-    ['Recovery Belongs', 'A free social network for people in recovery, every path.', 'https://soberbook.app'],
+    ['Sober Book', 'A free social network for people in recovery, every path.', 'https://soberbook.app'],
   ]],
 ];
 export default function Online() {

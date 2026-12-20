@@ -5,8 +5,8 @@ import Wordmark from '../components/Wordmark';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Help — Recovery Belongs',
-  description: 'How Recovery Belongs works, and where to find a person.',
+  title: 'Help — Sober Book',
+  description: 'How Sober Book works, and where to find a person.',
 };
 
 /* =====================================================================

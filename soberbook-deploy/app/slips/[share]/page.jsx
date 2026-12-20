@@ -2,7 +2,7 @@ import '../../slip/slip.css';
 import { db } from '../../../lib/rm/server';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Meeting attendance record · Recovery Belongs', robots: { index: false, follow: false } };
+export const metadata = { title: 'Meeting attendance record · Sober Book', robots: { index: false, follow: false } };
 
 /* =====================================================================
    soberbook.app/slips/<id> — A MEMBER'S SHARED SLIPS.  9 Nov 2026 (0203),
@@ -36,7 +36,7 @@ export default async function SharedSlips({ params }) {
     return (
       <div className="sl-pub">
         <div className="sl-sheet">
-          <div className="sl-lhead"><div className="sl-logo">Recovery Belongs</div><h1>Meeting attendance record</h1></div>
+          <div className="sl-lhead"><div className="sl-logo">Sober Book</div><h1>Meeting attendance record</h1></div>
           <div className="sl-off"><b>Nothing to show</b><span>This link isn’t on, or there are no signed slips yet.</span></div>
         </div>
       </div>
@@ -48,7 +48,7 @@ export default async function SharedSlips({ params }) {
     <div className="sl-pub">
       <div className="sl-sheet">
         <div className="sl-lhead">
-          <div className="sl-logo">Recovery Belongs</div>
+          <div className="sl-logo">Sober Book</div>
           <h1>Meeting attendance record</h1>
           {label ? <div className="sl-who">{label}</div> : null}
         </div>
@@ -68,7 +68,7 @@ export default async function SharedSlips({ params }) {
             </li>
           ))}
         </ul>
-        <div className="sl-foot">Each meeting was signed in person by the meeting’s chair, a Recovery Belongs member, on their own phone. Recovery Belongs is a recovery community. It doesn’t check who the chair is, and this isn’t a court document. The member can turn this link off at any time.</div>
+        <div className="sl-foot">Each meeting was signed in person by the meeting’s chair, a Sober Book member, on their own phone. Sober Book is a recovery community. It doesn’t check who the chair is, and this isn’t a court document. The member can turn this link off at any time.</div>
       </div>
     </div>
   );

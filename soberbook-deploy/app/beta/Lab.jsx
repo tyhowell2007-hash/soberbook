@@ -104,7 +104,7 @@ export default function Lab() {
 
       {pulse && <SurveyCard title="Quick check (30 seconds)" survey={pulse} onDone={() => setMsg('Thanks!')} />}
       {weekly && <SurveyCard title="Weekly check-in (2 minutes)" survey={weekly} onDone={() => setMsg('Thanks!')} />}
-      {belong && !lab.belong_done && !belongSent && <SurveyCard title="Help us make room for everyone (1 minute)" lede="We want Recovery Belongs to feel like home for women and LGBTQ+ members in recovery. Your answers help us decide what to build. Skip anything you like." survey={belong} onDone={() => { setBelongSent(true); setMsg('Thank you!'); }} />}
+      {belong && !lab.belong_done && !belongSent && <SurveyCard title="Help us make room for everyone (1 minute)" lede="We want Sober Book to feel like home for women and LGBTQ+ members in recovery. Your answers help us decide what to build. Skip anything you like." survey={belong} onDone={() => { setBelongSent(true); setMsg('Thank you!'); }} />}
 
       <div className="bl-card">
         <h3>Found a problem or have an idea?</h3>

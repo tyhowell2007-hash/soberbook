@@ -8,7 +8,7 @@ import { catLabel, MEMBER_STATUS, ticketNo } from '../../lib/tickets';
    Ty or Kenny. Read through my_tickets(), which only ever returns the
    signed-in member's own.
    ===================================================================== */
-export const metadata = { title: 'My tickets · Recovery Belongs' };
+export const metadata = { title: 'My tickets · Sober Book' };
 export const dynamic = 'force-dynamic';
 
 function when(iso) {

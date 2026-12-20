@@ -48,7 +48,7 @@ export const dynamic = 'force-dynamic';
    ===================================================================== */
 
 export const metadata = {
-  title: 'Right now · Recovery Belongs',
+  title: 'Right now · Sober Book',
   robots: { index: false, follow: false },
 };
 

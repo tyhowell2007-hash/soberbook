@@ -10,7 +10,7 @@ import '../theme-green.css';
 import '../talks.css';
 import NavBar from '../components/NavBar';
 
-export const metadata = { title: 'Talk Rooms · Recovery Belongs' };
+export const metadata = { title: 'Talk Rooms · Sober Book' };
 
 export default function TalksLayout({ children }) {
   return (

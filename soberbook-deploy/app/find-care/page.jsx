@@ -27,7 +27,7 @@ import Wordmark from '../components/Wordmark';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Find care — Recovery Belongs',
+  title: 'Find care — Sober Book',
   robots: { index: false, follow: false },
 };
 

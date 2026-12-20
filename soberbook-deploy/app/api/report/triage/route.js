@@ -125,7 +125,7 @@ async function mailAdmins(admin) {
     if (!to) continue;
     const res = await sendMail({
       to,
-      subject: 'Urgent report on Recovery Belongs',
+      subject: 'Urgent report on Sober Book',
       text: 'An urgent report is waiting. Someone may be in danger.\n\n'
           + 'Open the queue: https://soberbook.app/admin\n\n'
           + 'This email never says who or what was written. Open the app to see.',
