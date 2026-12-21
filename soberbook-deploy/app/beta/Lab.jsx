@@ -34,6 +34,7 @@ export default function Lab() {
   const [msg, setMsg] = useState('');
   const [skipIntake, setSkipIntake] = useState(false);
   const [belongSent, setBelongSent] = useState(false);
+  const [asking, setAsking] = useState(null);   // 21 Dec: mission question open
   const [phone, setPhone] = useState(true);
 
   async function load() {
@@ -59,10 +60,10 @@ export default function Lab() {
   if (!lab.agreed_at) {
     // 16 Nov: on an iPhone browser, first get them into the app (Ty's join flow).
     if (isIPhoneBrowser()) return <GetApp />;
-    const intake = lab.track === 'current' && (lab.surveys || []).find((s) => s.kind === 'intake');
+    const intake = (lab.surveys || []).find((s) => s.kind === 'intake');   // 21 Dec: every tester
     if (intake && !lab.intake_done && !skipIntake) return (
       <>
-        <SurveyCard title="Welcome in" lede="Three quick questions first." survey={intake}
+        <SurveyCard title="Welcome in" lede="Four quick taps first. The last one is optional." survey={intake}
           onDone={() => load()} onSkip={() => setSkipIntake(true)} />
       </>
     );
@@ -73,7 +74,22 @@ export default function Lab() {
   const weekly = (lab.surveys || []).find((s) => s.kind === 'weekly');
   /* 25 Nov (Kenny): belonging survey, women & LGBTQ+ support. Counts only. */
   const belong = (lab.surveys || []).find((s) => s.kind === 'feature' && s.feature === 'belong');
-  const weeks = [...new Set((lab.missions || []).map((m) => m.week))];
+  /* 21 Dec 2026 — THE GUIDED BETA (Ken, Jesse, Patti). 14 days, one small
+     mission a day, unlocked one per day from the day the tester agreed.
+     Each mission may carry ONE short question (a beta_surveys row with
+     kind 'mission' and feature = the mission's id), shown right after
+     "I did it". Week 1 is guided; week 2 is mostly free days, so we can
+     see what people open without being asked. */
+  const dayNow = lab.agreed_at
+    ? Math.floor((Date.now() - new Date(lab.agreed_at).getTime()) / 86400000) + 1 : 1;
+  /* my_beta_lab sends missions ordered by week then sort, without the
+     sort number, so a mission's day is its place within its week. */
+  const dayOf = (m) => (m.week - 1) * 7 + 1
+    + (lab.missions || []).filter((x) => x.week === m.week).findIndex((x) => x.id === m.id);
+  const opened = (lab.missions || []).filter((m) => dayOf(m) <= dayNow);
+  const weeks = [...new Set(opened.map((m) => m.week))];
+  const askFor = (m) => (lab.surveys || []).find((s) => s.kind === 'mission' && s.feature === m.id);
+
 
   async function mission(m, action, extra = {}) {
     await browserClient().rpc('beta_mission_update', {
@@ -91,12 +107,25 @@ export default function Lab() {
       </div>
       {msg && <p className="bl-ok" role="status">{msg}</p>}
 
+      {(lab.missions || []).length > opened.length && (
+        <p className="bl-small" style={{ textAlign: 'center' }}>Day {dayNow} of 14. Tomorrow&rsquo;s mission opens tomorrow.</p>
+      )}
       {weeks.map((w) => (
         <section key={w}>
           <h2 className="bl-wk">Week {w}</h2>
           <div className="bl-card">
-            {lab.missions.filter((m) => m.week === w).map((m) => (
-              <MissionRow key={m.id} m={m} onAction={mission} />
+            {opened.filter((m) => m.week === w).map((m) => (
+              <div key={m.id}>
+                <MissionRow m={m} onAction={async (mm, action, extra) => {
+                  await mission(mm, action, extra);
+                  if (action === 'done' && askFor(mm)) setAsking(mm.id);
+                }} />
+                {asking === m.id && askFor(m) && (
+                  <SurveyCard title="One quick question" survey={askFor(m)}
+                    onDone={() => { setAsking(null); setMsg('Thanks! See you tomorrow.'); }}
+                    onSkip={() => setAsking(null)} />
+                )}
+              </div>
             ))}
           </div>
         </section>
@@ -104,7 +133,7 @@ export default function Lab() {
 
       {pulse && <SurveyCard title="Quick check (30 seconds)" survey={pulse} onDone={() => setMsg('Thanks!')} />}
       {weekly && <SurveyCard title="Weekly check-in (2 minutes)" survey={weekly} onDone={() => setMsg('Thanks!')} />}
-      {belong && !lab.belong_done && !belongSent && <SurveyCard title="Help us make room for everyone (1 minute)" lede="We want Sober Book to feel like home for women and LGBTQ+ members in recovery. Your answers help us decide what to build. Skip anything you like." survey={belong} onDone={() => { setBelongSent(true); setMsg('Thank you!'); }} />}
+      {belong && dayNow >= 7 && !lab.belong_done && !belongSent && <SurveyCard title="Help us make room for everyone (1 minute)" lede="We want this to feel like home for everyone in recovery, whoever you are. Your answers help us decide what to build. Skip anything you like." survey={belong} onDone={() => { setBelongSent(true); setMsg('Thank you!'); }} />}
 
       <div className="bl-card">
         <h3>Found a problem or have an idea?</h3>

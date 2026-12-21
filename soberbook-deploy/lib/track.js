@@ -20,6 +20,7 @@
    ===================================================================== */
 import { browserClient } from './supabase-browser';
 import { isIosApp } from './is-ios-app';
+import { appPlatform } from './is-beta-app';
 import { isPhone } from './is-phone';
 
 const APP_VERSION = process.env.NEXT_PUBLIC_APP_VERSION || 'web';
@@ -92,6 +93,7 @@ export function track(name, props = {}) {
       session: session(),
       v: APP_VERSION,
       ios: isIosApp(),
+      platform: appPlatform(),   // 21 Dec: android was invisible
       mission: activeMission || undefined,
     },
   });

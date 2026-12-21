@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { browserClient } from '../../lib/supabase-browser';
 import { tap } from '../../lib/tap';
 import Thread from './Thread';
+import BrandName from '../components/BrandName';
 import InlineReply from './InlineReply';
 import PostMenu from './PostMenu';
 import PhotoUpload from '../components/PhotoUpload';
@@ -150,13 +151,18 @@ function unanswered(p) {
    it's their real name, which isn't their handle, so the link would 404
    for everyone with a space in their name. The rule is: never build an
    identity link out of a display string. */
+const OFFICIAL_HANDLE = 'SoberBook';
 function who(p) {
   if (!p.author_handle) return p.display_name;
   return (
     <>
       <Link href={`/u/${p.author_handle}`} className="wholink">
         {/* 0199: a name that IS the handle shows as @handle. */}
-        {String(p.display_name || '').toLowerCase() === String(p.author_handle).toLowerCase()
+        {/* 21 Dec — our own daily-post account wears the screen's name:
+            Sober Book on the web, Recovery Belongs in the beta app
+            (Jesse, 18 Dec: the new name is beta-only until launch). */}
+        {p.author_handle === OFFICIAL_HANDLE ? <BrandName />
+          : String(p.display_name || '').toLowerCase() === String(p.author_handle).toLowerCase()
           ? '@' + p.author_handle : p.display_name}
       </Link>
       {/* Gold checkmark for verified artists. Keyed on author_handle,

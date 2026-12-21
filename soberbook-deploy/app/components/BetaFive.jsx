@@ -3,14 +3,15 @@
 /* =====================================================================
    THE BETA FIVE.  13 Dec 2026 (Ken + Jesse, Dec 9).
 
-   Beta testers in the iPhone APP see the whole app, but only the five
+   Beta testers in the phone APP (iPhone and Android, 21 Dec) see the whole app, but only the five
    features under test are open. Everything else is grayed out with
    "Coming soon". The web, Android and non-testers are untouched.
 
    The five: the Wall, Messages, Rooms, Daily readings with the pledge,
    and your clock with milestones (You).
 
-   🔴 SAFETY AND HOUSEKEEPING ARE NEVER LOCKED: the safety plan,
+   🔴 SAFETY AND HOUSEKEEPING ARE NEVER LOCKED: Right Now (/now, the
+   crisis page — two testers hit "Coming soon" there, fixed 21 Dec), the safety plan,
    hotlines, the crisis sheet, rules, privacy, reporting, support,
    notifications, the beta lab and surveys. A tester on a hard night
    must never hit "Coming soon".
@@ -21,14 +22,14 @@
    ===================================================================== */
 import { useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { isIosApp } from '../../lib/is-ios-app';
+import { isBetaApp } from '../../lib/is-beta-app';
 import { browserClient } from '../../lib/supabase-browser';
 import { track } from '../../lib/track';
 
 const OPEN = [
   '/wall', '/chat', '/friends', '/room', '/readings', '/checkin', '/me', '/u',
   // never locked
-  '/plan', '/help', '/rules', '/privacy', '/report', '/support', '/tickets',
+  '/now', '/crisis', '/find-care', '/plan', '/help', '/rules', '/privacy', '/report', '/support', '/tickets',
   '/notifications', '/beta', '/survey', '/login', '/welcome', '/reset',
   '/delete-account', '/admin', '/more', '/auth', '/unsub',
 ];
@@ -71,7 +72,7 @@ export default function BetaFive({ on }) {
   const router = useRouter();
 
   useEffect(() => {
-    if (!on || !isIosApp()) return;
+    if (!on || !isBetaApp()) return;
     let obs; let live = true;
     function onClick(e) {
       const a = e.target.closest && e.target.closest('a[data-b5-locked]');

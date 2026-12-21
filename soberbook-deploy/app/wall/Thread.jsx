@@ -41,6 +41,7 @@ import StatStrip from './StatStrip';
 import CoinRow from './CoinRow';
 import CoinSheet from '../components/CoinSheet';
 import CoinList from '../components/CoinList';
+import BrandName from '../components/BrandName';
 import { applyCoin, myCoin } from '../../lib/coins';
 // 15 Nov: pins the wall while a reply thread is open, so scrolling moves the replies, not the feed (works in the iPhone app too)
 function useScrollLock(on) {
@@ -265,7 +266,7 @@ export default function Thread({ post, onClose, onCountChange }) {
               room to celebrate it; the bar's job is to say whose post this
               is. An anonymous post already arrives here with display_name set
               to its alias, so this line needs no branch. */}
-          <span className="tt">{post.display_name}</span>
+          <span className="tt">{post.author_handle === 'SoberBook' ? <BrandName /> : post.display_name}</span>
           <button className="x" onClick={onClose} aria-label="Close">✕</button>
         </div>
 
