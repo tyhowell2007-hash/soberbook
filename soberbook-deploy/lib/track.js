@@ -84,6 +84,7 @@ export function refreshBetaStatus() {
 export function setActiveMission(id) { activeMission = id || null; }
 
 export function track(name, props = {}) {
+  try { if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('rb:beat', { detail: name })); } catch {}   // 21 Dec: guided beta
   if (typeof window === 'undefined' || allowed === false) return;
   queue.push({
     name,

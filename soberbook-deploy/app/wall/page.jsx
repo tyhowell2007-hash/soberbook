@@ -23,6 +23,7 @@ import ArtistStrip from '../components/ArtistStrip';
 import Seasons from './Seasons';
 import Doors from './Doors';
 import StartHere from './StartHere';
+import BetaToday from './BetaToday';
 /* ⭕ The way in to your circle. ⚠️ Default import only — a named one
    out of a 'use client' module lands on the server as a proxy and throws. */
 /* CircleCard is not rendered on Home since 9 Nov 2026 — see `community` below. */
@@ -440,6 +441,7 @@ export default async function WallPage() {
           Gratitude left this bar because they are tabs on the "say it"
           card. The notes above and below still explain why each door
           exists; Doors.jsx explains the new shape. */}
+      <BetaToday />
       <StartHere />
       <Doors />
       {/* 0206 — Kenny's beta invite. Renders nothing unless Ty or Kenny

@@ -11,6 +11,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { track } from '../../lib/track';
+import { loadGuide } from '../../lib/beta-guide';
 
 const KEY = 'sb_start_here_done';
 const STEPS = [
@@ -25,6 +26,8 @@ export default function StartHere() {
   const [show, setShow] = useState(false);
   useEffect(() => {
     try { setShow(!localStorage.getItem(KEY)); } catch { setShow(false); }
+    /* 21 Dec: beta testers get the guided Today card instead. */
+    loadGuide().then((g) => { if (g) setShow(false); });
   }, []);
   if (!show) return null;
   function done() {

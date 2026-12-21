@@ -101,6 +101,7 @@ import AccountMark from './components/AccountMark';
 import PullToRefresh from './components/PullToRefresh';
 import BetaTracker from './components/BetaTracker';
 import BetaFive from './components/BetaFive';
+import BetaCoach from './components/BetaCoach';
 import RightMoment from './components/RightMoment';
 
 export const metadata = {
@@ -277,6 +278,8 @@ export default async function RootLayout({ children }) {
         <BetaTracker on={signedIn} />
         {/* 13 Dec 2026 — app-only beta: five features open, the rest grayed. */}
         <BetaFive on={signedIn} />
+        {/* 21 Dec — guided beta: Day pill + mission coach bar, testers only. */}
+        <BetaCoach on={signedIn} />
         {/* 27 Nov, drop 3 — the "Right moment resources" pop-up. */}
         <RightMoment on={signedIn} />
         <PullToRefresh on={signedIn} />
