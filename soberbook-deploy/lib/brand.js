@@ -22,7 +22,7 @@ export const BRANDS = {
   rb: { key: 'rb', name: 'Recovery Belongs', icon: '/rb-icon-192.png' },
 };
 
-const IN_APP = ['SoberBookiOS', 'RecoveryBelongs'];
+const IN_APP = ['SoberBookiOS', 'SoberBookAndroid', 'RecoveryBelongs'];   // 21 Dec: Android beta too
 
 export function brandFromUA(ua) {
   return ua && IN_APP.some((t) => ua.includes(t)) ? BRANDS.rb : BRANDS.sb;

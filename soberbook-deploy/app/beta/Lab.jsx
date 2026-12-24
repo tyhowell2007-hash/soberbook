@@ -7,6 +7,7 @@ import { isIosApp } from '../../lib/is-ios-app';
 import { isPhone, isIPhoneBrowser } from '../../lib/is-phone';
 import GetApp from './GetApp';
 import { track, setActiveMission, refreshBetaStatus } from '../../lib/track';
+import { setActive as setCoachMission, loadGuide, BETA_LOOK, BETA_DAYS } from '../../lib/beta-guide';
 import BrandName from '../components/BrandName';
 
 /* =====================================================================
@@ -34,6 +35,20 @@ export default function Lab() {
   const [msg, setMsg] = useState('');
   const [skipIntake, setSkipIntake] = useState(false);
   const [belongSent, setBelongSent] = useState(false);
+  const [asking, setAsking] = useState(null);   // 21 Dec: mission question open
+  const [doneFor, setDoneFor] = useState(null);  // 21 Dec: ?done=<mission> from the coach bar
+  const [showPast, setShowPast] = useState(false);
+  useEffect(() => {
+    try { const d = new URLSearchParams(window.location.search).get('done'); if (d) setDoneFor(d); } catch {}
+  }, []);
+  useEffect(() => {
+    if (!doneFor || !lab || !lab.missions) return;
+    const m = lab.missions.find((x) => x.id === doneFor);
+    if (m && !m.link && !m.done) {
+      browserClient().rpc('beta_mission_update', { p_mission: m.id, p_action: 'done', p_ease: null, p_reason: null })
+        .then(() => { setCoachMission(null); setAsking(m.id); setDoneFor(null); load(); loadGuide(true); });
+    }
+  }, [doneFor, lab]);
   const [phone, setPhone] = useState(true);
 
   async function load() {
@@ -59,10 +74,10 @@ export default function Lab() {
   if (!lab.agreed_at) {
     // 16 Nov: on an iPhone browser, first get them into the app (Ty's join flow).
     if (isIPhoneBrowser()) return <GetApp />;
-    const intake = lab.track === 'current' && (lab.surveys || []).find((s) => s.kind === 'intake');
+    const intake = (lab.surveys || []).find((s) => s.kind === 'intake');   // 21 Dec: every tester
     if (intake && !lab.intake_done && !skipIntake) return (
       <>
-        <SurveyCard title="Welcome in" lede="Three quick questions first." survey={intake}
+        <SurveyCard title="Welcome in" lede="Four quick taps first. The last one is optional." survey={intake}
           onDone={() => load()} onSkip={() => setSkipIntake(true)} />
       </>
     );
@@ -73,7 +88,21 @@ export default function Lab() {
   const weekly = (lab.surveys || []).find((s) => s.kind === 'weekly');
   /* 25 Nov (Kenny): belonging survey, women & LGBTQ+ support. Counts only. */
   const belong = (lab.surveys || []).find((s) => s.kind === 'feature' && s.feature === 'belong');
-  const weeks = [...new Set((lab.missions || []).map((m) => m.week))];
+  /* 21 Dec 2026 — THE GUIDED BETA (Ken, Jesse, Patti). 14 days, one small
+     mission a day, unlocked one per day from the day the tester agreed.
+     Each mission may carry ONE short question (a beta_surveys row with
+     kind 'mission' and feature = the mission's id), shown right after
+     "I did it". Week 1 is guided; week 2 is mostly free days, so we can
+     see what people open without being asked. */
+  const dayNow = lab.agreed_at
+    ? Math.floor((Date.now() - new Date(lab.agreed_at).getTime()) / 86400000) + 1 : 1;
+  /* my_beta_lab sends missions ordered by week then sort, without the
+     sort number, so a mission's day is its place within its week. */
+  const dayOf = (m) => (m.week - 1) * 7 + 1
+    + (lab.missions || []).filter((x) => x.week === m.week).findIndex((x) => x.id === m.id);
+  const opened = (lab.missions || []).filter((m) => dayOf(m) <= dayNow);
+  const askFor = (m) => (lab.surveys || []).find((s) => s.kind === 'mission' && s.feature === m.id);
+
 
   async function mission(m, action, extra = {}) {
     await browserClient().rpc('beta_mission_update', {
@@ -86,25 +115,64 @@ export default function Lab() {
 
   return (
     <>
-      <div className="bl-card bl-intro">
-        <p style={{ margin: 0 }}>Thanks for being one of our first. Every mission is optional; skip anything you&rsquo;re not comfortable with.</p>
-      </div>
-      {msg && <p className="bl-ok" role="status">{msg}</p>}
 
-      {weeks.map((w) => (
-        <section key={w}>
-          <h2 className="bl-wk">Week {w}</h2>
-          <div className="bl-card">
-            {lab.missions.filter((m) => m.week === w).map((m) => (
-              <MissionRow key={m.id} m={m} onAction={mission} />
-            ))}
+      {(() => {
+        /* 21 Dec — THE GUIDED LAYOUT. Today's mission big at the top; the
+           days already done fold away under "Earlier days". */
+        const waiting = opened.filter((m) => !m.done && !m.skipped);
+        const today = (doneFor && opened.find((m) => m.id === doneFor)) || waiting[0] || null;
+        const past = opened.filter((m) => !today || m.id !== today.id);
+        const row = (m, big) => (
+          <div key={m.id}>
+            <MissionRow m={{ ...m, day: dayOf(m) }} big={big} autoRate={doneFor === m.id} onAction={async (mm, action, extra) => {
+              await mission(mm, action, extra);
+              if (action !== 'start') { setCoachMission(null); setDoneFor(null); loadGuide(true); }
+              if (action === 'done' && askFor(mm)) setAsking(mm.id);
+            }} />
           </div>
-        </section>
-      ))}
+        );
+        return (
+          <>
+            <div style={{ background: BETA_LOOK.grad, color: BETA_LOOK.ink, borderRadius: 20, padding: '16px 16px 14px', margin: '0 0 12px',
+              font: '600 15px/1.35 system-ui, -apple-system, sans-serif', boxShadow: '0 6px 20px rgba(40,20,120,.25)' }}>
+              <div style={{ fontSize: 12, letterSpacing: '.08em', textTransform: 'uppercase', color: BETA_LOOK.soft }}>
+                🧪 Your beta · day {Math.min(dayNow, BETA_DAYS)} of {BETA_DAYS}
+              </div>
+              <div style={{ display: 'flex', gap: 4, margin: '8px 0 10px' }} aria-hidden="true">
+                {(lab.missions || []).map((m) => (
+                  <span key={m.id} style={{ flex: 1, height: 6, borderRadius: 6,
+                    background: m.done || m.skipped ? '#fff' : dayOf(m) === dayNow ? '#ffd84d' : 'rgba(255,255,255,.3)' }} />
+                ))}
+              </div>
+              <div style={{ fontSize: 15 }}>
+                {today ? 'Here’s today. About five minutes, and skipping is always fine.'
+                  : dayNow > BETA_DAYS ? 'You finished. Thank you for every answer.'
+                  : 'You’re all caught up. Tomorrow’s mission opens tomorrow.'}
+              </div>
+            </div>
+            {msg && <p className="bl-ok" role="status">{msg}</p>}
+            {asking && askFor({ id: asking }) && (
+              <SurveyCard title="One quick question" survey={askFor({ id: asking })}
+                onDone={() => { setAsking(null); setMsg('Thank you! That’s today done. See you tomorrow.'); }}
+                onSkip={() => setAsking(null)} />
+            )}
+            {today && !asking && <div className="bl-card" style={{ border: '2px solid #5b2bd9' }}>{row(today, true)}</div>}
+            {past.length > 0 && (
+              <>
+                <button type="button" className="bl-link" onClick={() => setShowPast((v) => !v)}
+                  style={{ background: 'none', border: 0, padding: '4px 2px 10px', font: 'inherit' }}>
+                  {showPast ? 'Hide earlier days' : `Earlier days (${past.length}) ›`}
+                </button>
+                {showPast && <div className="bl-card">{past.map((m) => row(m, false))}</div>}
+              </>
+            )}
+          </>
+        );
+      })()}
 
       {pulse && <SurveyCard title="Quick check (30 seconds)" survey={pulse} onDone={() => setMsg('Thanks!')} />}
       {weekly && <SurveyCard title="Weekly check-in (2 minutes)" survey={weekly} onDone={() => setMsg('Thanks!')} />}
-      {belong && !lab.belong_done && !belongSent && <SurveyCard title="Help us make room for everyone (1 minute)" lede="We want Sober Book to feel like home for women and LGBTQ+ members in recovery. Your answers help us decide what to build. Skip anything you like." survey={belong} onDone={() => { setBelongSent(true); setMsg('Thank you!'); }} />}
+      {belong && dayNow >= 7 && !lab.belong_done && !belongSent && <SurveyCard title="Help us make room for everyone (1 minute)" lede="We want this to feel like home for everyone in recovery, whoever you are. Your answers help us decide what to build. Skip anything you like." survey={belong} onDone={() => { setBelongSent(true); setMsg('Thank you!'); }} />}
 
       <div className="bl-card">
         <h3>Found a problem or have an idea?</h3>
@@ -126,25 +194,27 @@ export default function Lab() {
   );
 }
 
-function MissionRow({ m, onAction }) {
-  const [rating, setRating] = useState(false);
+function MissionRow({ m, onAction, big = false, autoRate = false }) {
+  /* 23 Dec: free days have nothing to rate, so they skip "how easy?". */
+  const [rating, setRating] = useState(autoRate && !!m.link);
   const [skipping, setSkipping] = useState(false);
   const cls = 'bl-ms' + (m.done ? ' done' : m.skipped ? ' skip' : '');
   return (
     <div className={cls}>
       <span className="bl-dot" aria-hidden="true">{m.done ? '✓' : m.skipped ? '–' : ''}</span>
       <div style={{ minWidth: 0, flex: 1 }}>
-        <div className="bl-t">{m.title}</div>
+        <div className="bl-t" style={big ? { fontSize: 19 } : undefined}>{m.title}</div>
         {!m.done && !m.skipped && m.blurb && <div className="bl-b">{m.blurb}</div>}
         {!m.done && !m.skipped && (
           <div className="bl-mini">
             {!rating && !skipping && <>
-              {m.link && <Link href={m.link} className="g" onClick={() => onAction(m, 'start')}>Go</Link>}
-              <button type="button" onClick={() => setRating(true)}>I did it</button>
+              {m.link && <Link href={m.link} className="g" onClick={() => { setCoachMission(m); onAction(m, 'start'); }}>Let&rsquo;s go</Link>}
+              {m.link ? <button type="button" onClick={() => setRating(true)}>I did it</button>
+                : <button type="button" onClick={() => onAction(m, 'done')}>Answer today&rsquo;s question</button>}
               <button type="button" onClick={() => setSkipping(true)}>Skip</button>
             </>}
             {rating && <>
-              <span className="bl-small" style={{ alignSelf: 'center' }}>How easy was that?</span>
+              <span className="bl-small" style={{ alignSelf: 'center' }}>Nice! How easy was that? (1 hard, 5 easy)</span>
               {[1, 2, 3, 4, 5].map((n) => (
                 <button key={n} type="button" onClick={() => onAction(m, 'done', { ease: n })}>{n}</button>
               ))}

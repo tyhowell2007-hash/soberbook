@@ -20,6 +20,7 @@
    ===================================================================== */
 import { browserClient } from './supabase-browser';
 import { isIosApp } from './is-ios-app';
+import { appPlatform } from './is-beta-app';
 import { isPhone } from './is-phone';
 
 const APP_VERSION = process.env.NEXT_PUBLIC_APP_VERSION || 'web';
@@ -83,6 +84,7 @@ export function refreshBetaStatus() {
 export function setActiveMission(id) { activeMission = id || null; }
 
 export function track(name, props = {}) {
+  try { if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('rb:beat', { detail: name })); } catch {}   // 21 Dec: guided beta
   if (typeof window === 'undefined' || allowed === false) return;
   queue.push({
     name,
@@ -92,6 +94,7 @@ export function track(name, props = {}) {
       session: session(),
       v: APP_VERSION,
       ios: isIosApp(),
+      platform: appPlatform(),   // 21 Dec: android was invisible
       mission: activeMission || undefined,
     },
   });

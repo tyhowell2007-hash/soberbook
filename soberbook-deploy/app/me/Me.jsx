@@ -1,5 +1,6 @@
 'use client';
 
+import { beat } from '../../lib/beta-guide';
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -669,6 +670,7 @@ export default function Me({ email, profile, initialAvatarUrl,
       const { data: { user } } = await supabase.auth.getUser();
       const { error } = await supabase.from('profiles').update(patch).eq('id', user.id);
       if (error) throw error;
+      if ('sober_since' in patch) beat('clock_saved');   // 21 Dec: guided beta, day 6
       setNote(said);
       router.refresh();          // so the Wall picks the change up
     } catch (e) {

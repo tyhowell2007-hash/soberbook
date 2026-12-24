@@ -16,6 +16,7 @@ import { browserClient } from './supabase-browser';
    else, so a typo here shows up as missing data, not as junk data.
    ===================================================================== */
 export function tap(what) {
+  try { window.dispatchEvent(new CustomEvent('rb:beat', { detail: what })); } catch {}   // 21 Dec: guided beta
   try {
     browserClient().from('ui_taps').insert({ what }).then(() => {}, () => {});
   } catch { /* never block the tap */ }

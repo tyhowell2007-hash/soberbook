@@ -1,5 +1,6 @@
 'use client';
 
+import { beat } from '../../../lib/beta-guide';
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { browserClient } from '../../../lib/supabase-browser';
@@ -331,6 +332,7 @@ export default function Convo({ thread, initial }) {
       setErrBug(!['SB001', 'P0001', '42501'].includes(error.code));
       return;
     }
+    beat('message_sent');   // 21 Dec: guided beta, day 5
 
     /* ⚠️ 14 Sept — THE HEIGHT, NOT JUST THE TEXT. The box is sized by an
        inline style written only by onInput, and setBody('') does not fire
