@@ -89,6 +89,25 @@ insert into beta_surveys (kind, feature, active, questions)
 select 'mission', ins.id::text, true, q.questions::jsonb
 from ins join q using (week, sort);
 
+-- 6. (23 Dec) THE GUIDED START DATE. The day count used to start from
+--    beta_agreed_at, so testers who agreed in November would see all 14
+--    days at once. beta_guided_start is when THIS guided round began
+--    for a tester; my_beta_lab now reports it as agreed_at (falling back
+--    to the real consent date when it is empty). Consent itself is
+--    untouched. Everyone already in the beta starts today, on Day 1.
+--    To restart one tester: update profiles set beta_guided_start = now()
+--    where handle = '...';
+alter table profiles add column if not exists beta_guided_start timestamptz;
+do $patch$
+declare d text; n int; old text := 'select beta_agreed_at from profiles';
+begin
+  d := pg_get_functiondef('public.my_beta_lab'::regproc);
+  n := (length(d) - length(replace(d, old, ''))) / length(old);
+  if n <> 1 then raise exception 'my_beta_lab: expected 1 consent-date lookup, found %. Nothing changed.', n; end if;
+  execute replace(d, old, 'select coalesce(beta_guided_start, beta_agreed_at) from profiles');
+end $patch$;
+update profiles set beta_guided_start = now() where beta_agreed_at is not null and beta_guided_start is null;
+
 select m.week, m.sort, m.title, (s.id is not null) has_question
 from beta_missions m left join beta_surveys s on s.kind = 'mission' and s.feature = m.id::text
 where m.active order by m.week, m.sort;

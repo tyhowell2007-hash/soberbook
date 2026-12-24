@@ -41,6 +41,14 @@ export default function Lab() {
   useEffect(() => {
     try { const d = new URLSearchParams(window.location.search).get('done'); if (d) setDoneFor(d); } catch {}
   }, []);
+  useEffect(() => {
+    if (!doneFor || !lab || !lab.missions) return;
+    const m = lab.missions.find((x) => x.id === doneFor);
+    if (m && !m.link && !m.done) {
+      browserClient().rpc('beta_mission_update', { p_mission: m.id, p_action: 'done', p_ease: null, p_reason: null })
+        .then(() => { setCoachMission(null); setAsking(m.id); setDoneFor(null); load(); loadGuide(true); });
+    }
+  }, [doneFor, lab]);
   const [phone, setPhone] = useState(true);
 
   async function load() {
@@ -121,11 +129,6 @@ export default function Lab() {
               if (action !== 'start') { setCoachMission(null); setDoneFor(null); loadGuide(true); }
               if (action === 'done' && askFor(mm)) setAsking(mm.id);
             }} />
-            {asking === m.id && askFor(m) && (
-              <SurveyCard title="One quick question" survey={askFor(m)}
-                onDone={() => { setAsking(null); setMsg('Thank you! That’s today done. See you tomorrow.'); }}
-                onSkip={() => setAsking(null)} />
-            )}
           </div>
         );
         return (
@@ -148,7 +151,12 @@ export default function Lab() {
               </div>
             </div>
             {msg && <p className="bl-ok" role="status">{msg}</p>}
-            {today && <div className="bl-card" style={{ border: '2px solid #5b2bd9' }}>{row(today, true)}</div>}
+            {asking && askFor({ id: asking }) && (
+              <SurveyCard title="One quick question" survey={askFor({ id: asking })}
+                onDone={() => { setAsking(null); setMsg('Thank you! That’s today done. See you tomorrow.'); }}
+                onSkip={() => setAsking(null)} />
+            )}
+            {today && !asking && <div className="bl-card" style={{ border: '2px solid #5b2bd9' }}>{row(today, true)}</div>}
             {past.length > 0 && (
               <>
                 <button type="button" className="bl-link" onClick={() => setShowPast((v) => !v)}
@@ -187,7 +195,8 @@ export default function Lab() {
 }
 
 function MissionRow({ m, onAction, big = false, autoRate = false }) {
-  const [rating, setRating] = useState(autoRate);
+  /* 23 Dec: free days have nothing to rate, so they skip "how easy?". */
+  const [rating, setRating] = useState(autoRate && !!m.link);
   const [skipping, setSkipping] = useState(false);
   const cls = 'bl-ms' + (m.done ? ' done' : m.skipped ? ' skip' : '');
   return (
@@ -200,7 +209,8 @@ function MissionRow({ m, onAction, big = false, autoRate = false }) {
           <div className="bl-mini">
             {!rating && !skipping && <>
               {m.link && <Link href={m.link} className="g" onClick={() => { setCoachMission(m); onAction(m, 'start'); }}>Let&rsquo;s go</Link>}
-              <button type="button" onClick={() => setRating(true)}>I did it</button>
+              {m.link ? <button type="button" onClick={() => setRating(true)}>I did it</button>
+                : <button type="button" onClick={() => onAction(m, 'done')}>Answer today&rsquo;s question</button>}
               <button type="button" onClick={() => setSkipping(true)}>Skip</button>
             </>}
             {rating && <>
