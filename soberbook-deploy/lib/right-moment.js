@@ -1,4 +1,5 @@
 'use client';
+import { isBetaApp, isBetaOpen } from './is-beta-app';
 /* =====================================================================
    RIGHT MOMENT RESOURCES — the rules. 27 Nov 2026 (Kenny, drop 3).
    Spec: Kenny's "Right Moment Resources — trigger rules" doc.
@@ -102,6 +103,8 @@ export function daysSinceFirstSeen() {
 function sk(res, reason) { return res + ':' + reason; }
 
 export function allowed(res, reason) {
+  /* 27 Dec: in the beta app, never suggest a tool that's locked there. */
+  if (isBetaApp() && RESOURCES[res] && !isBetaOpen(RESOURCES[res].href)) return false;
   const s = load();
   const t = now();
   if (s.tried[res]) return false;                     // already found it
@@ -140,7 +143,8 @@ export function popupFor(reason, ctx = {}) {
   /* Crisis-adjacent tools are never "tried and retired": on a rough day
      the plan and the craving page should always be offered. */
   const always = reason === 'hard_checkin' || reason === 'welcome_back';
-  const items = list.filter((r) => (always && r !== 'library') || allowed(r, reason)).slice(0, 3);
+  const locked = (r) => isBetaApp() && !isBetaOpen(RESOURCES[r].href);
+  const items = list.filter((r) => !locked(r) && ((always && r !== 'library') || allowed(r, reason))).slice(0, 3);
   return { items, safety };
 }
 

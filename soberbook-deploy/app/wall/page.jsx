@@ -93,8 +93,7 @@ export default async function WallPage() {
      a person who chose not to be one.
      ⚠️ Failure is silent, like openRoom below — Home can lose this card,
      it must never lose the wall. */
-  let newcomer = null;
-  try {
+  const newcomerP = (async () => { let newcomer = null; try {
     const DAY = 24 * 60 * 60 * 1000;
     const recent = (posts || []).filter((p) => !p.is_mine && !p.is_anonymous
       && p.author_id && p.author_handle && !p.milestone_days && !p.content_item_id
@@ -113,14 +112,14 @@ export default async function WallPage() {
       const p = recent.find((x) => firstOf[x.author_id] === x.id);
       if (p) newcomer = { id: p.id, handle: p.author_handle, name: p.display_name || p.author_handle };
     }
-  } catch { newcomer = null; }
+  } catch { newcomer = null; } return newcomer; })();
 
   /* Every photo on the page signed in ONE round trip, before render.
      ⚠️ Done here on the server rather than in the browser on purpose: a
      client-side pass would paint the wall, then fetch links, then pop the
      pictures in afterwards — the layout jumping under somebody's thumb
      while they read. Signed up front, a post arrives whole. */
-  const photoUrls = await signPhotoPaths(supabase, collectPaths(posts));
+  const photoUrlsP = signPhotoPaths(supabase, collectPaths(posts));
 
   /* Is anybody holding a room right now? Read here, on the server, so the
      card is in the first paint rather than dropped in afterwards.
@@ -133,10 +132,9 @@ export default async function WallPage() {
      ⚠️ The view already hides rooms the viewer has blocked either way,
      and since 0111 it only contains rooms somebody is actually in — so
      there is no staleness rule to restate here. */
-  const { data: openRooms } = await supabase
+  const openRoomsP = supabase
     .from(assertReadable('open_meeting_rooms'))
     .select('room_key, title, host_name, is_mine, people, created_at');
-  const openRoom = pickRoom(openRooms);
 
   /* The last couple of replies under each post, fetched here rather than
      in the browser — same reason as the photos above. Loading them client
@@ -148,13 +146,13 @@ export default async function WallPage() {
      build asks per post as each card renders, which on a full wall is 60
      requests racing each other — and the first thing to break would be
      the wall of the person with the most conversation on it. */
-  const previews = await fetchPreviews(supabase, (posts || []).map((p) => p.id));
+  const previewsP = fetchPreviews(supabase, (posts || []).map((p) => p.id));
 
   /* Who's tagged on each post (0067). Same one-round-trip-for-the-page
      shape as the photos and the previews above — and fetched on the
      server for the same reason: names appearing a beat after the post
      would shift the page under somebody's thumb. */
-  const tags = await fetchTags(supabase, (posts || []).map((p) => p.id));
+  const tagsP = fetchTags(supabase, (posts || []).map((p) => p.id));
 
   /* ⭐ Which of these posts genuinely announced themselves to the room
      (0139). Fetched here, on the server, for the same reason the tags
@@ -165,7 +163,7 @@ export default async function WallPage() {
      posts on the live wall contain "@highlight" and only eight of them
      ever broadcast. Drawing the pill from the text would put "this
      reached everybody" on the one that reached nobody. */
-  const broadcast = await fetchBroadcasts(supabase, (posts || []).map((p) => p.id));
+  const broadcastP = fetchBroadcasts(supabase, (posts || []).map((p) => p.id));
 
   /* Something to look at, mixed in with what people wrote (0057).
 
@@ -203,7 +201,7 @@ export default async function WallPage() {
      now EXCLUDES them (`.is('pinned_at', null)`). The exclusion isn't
      tidiness — without it the two newest pins come back in both lists and
      mix.js would place the same poster twice. */
-  const [{ data: clips }, { data: pinned }] = await Promise.all([
+  const contentP = Promise.all([
     /* 🔴 EVERY COLUMN THE CARD READS HAS TO BE NAMED HERE, TWICE.
 
        The dose band shipped, the view returned `dose`, ContentCard read
@@ -236,7 +234,6 @@ export default async function WallPage() {
      pins back out itself with pickPins(). Splitting the fetch must not
      turn into splitting the RULE — mix.js stays the only place that
      decides where a pin goes. */
-  const content = [...(pinned || []), ...(clips || [])];
 
   /* 📌 0191 — the team's pinned note, if there is one.
 
@@ -255,12 +252,28 @@ export default async function WallPage() {
 
      ⚠️ maybeSingle(), because the view is `limit 1` — it returns one row
      or none, and single() would treat none as an error. */
-  let teamUpdate = null;
-  try {
-    const { data: tu } = await supabase
-      .from('live_team_update').select('id, body, created_at').maybeSingle();
-    teamUpdate = tu || null;
-  } catch { /* see above — a missing view must never cost the wall */ }
+  const teamUpdateP = (async () => {
+    try {
+      const { data: tu } = await supabase
+        .from('live_team_update').select('id, body, created_at').maybeSingle();
+      return tu || null;
+    } catch { return null; /* see above — a missing view must never cost the wall */ }
+  })();
+
+  /* ⚡ 27 Dec 2026 — EVERYTHING ABOVE RUNS AT ONCE. Testers' cold start
+     was 2 s typical and 6 s+ for the slowest tenth, because these nine
+     reads waited on each other one by one. None of them needs another's
+     answer, so they start together and we wait once. Each one still
+     fails soft exactly as before. The bell read joins them; the extra
+     posts and drops below DO depend on these, so they stay in order. */
+  const bellP = supabase
+    .from(assertReadable('my_notifications'))
+    .select('id').eq('unread', true).in('kind', ['reply', 'mention', 'friend']).limit(1);
+  const [newcomer, photoUrls, { data: openRooms }, previews, tags, broadcast,
+    [{ data: clips }, { data: pinned }], teamUpdate, { data: bellRows }] = await Promise.all([
+    newcomerP, photoUrlsP, openRoomsP, previewsP, tagsP, broadcastP, contentP, teamUpdateP, bellP]);
+  const openRoom = pickRoom(openRooms);
+  const content = [...(pinned || []), ...(clips || [])];
 
   /* 0179: the posts that carry these exact cards (hearts + replies on
      podcasts and ads). fetchFeedPosts above ran before the cards were
@@ -334,15 +347,7 @@ export default async function WallPage() {
      the words actually are.
 
      ⚠️ limit(1) and a boolean. There is no count here on purpose. */
-  const { data: bellRows } = await supabase
-    .from(assertReadable('my_notifications'))
-    /* ⚠️ 'friend' ADDED 8 Sept. It belongs here for the same reason
-       'message' does not: the bell page shows a friend row in full —
-       who asked, and a link to their page — so opening it genuinely
-       answers the question the dot raised, and tapping it clears the
-       row. A kind that lights this dot must be one the bell can put
-       out; that is the 3 Sept rule, and 'friend' passes it. */
-    .select('id').eq('unread', true).in('kind', ['reply', 'mention', 'friend']).limit(1);
+  /* (bell rows are read with the others above — 27 Dec) */
   const bell = !!(bellRows && bellRows.length);
 
   if (profile.sober_since) {

@@ -73,6 +73,7 @@
   font-family:inherit; font-size:12px; font-weight:700; background:transparent; color:#F6EBC8;
   border:1px solid #F6EBC8; border-radius:99px; padding:4px 12px; min-height:30px; cursor:pointer;
 }
+.art-min .art-band{ padding:5px 14px; opacity:.85; }
 .art-hide:focus-visible{ outline:3px solid #F6EBC8; outline-offset:2px; }
 .art-cards{ display:flex; gap:10px; overflow-x:auto; padding:12px 14px; scrollbar-width:none; }
 .art-cards::-webkit-scrollbar{ display:none; }
