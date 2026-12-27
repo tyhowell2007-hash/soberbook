@@ -12,6 +12,10 @@ import BrandName from './BrandName';
    recovery wall; if it ever reads like an ad, the member gets rid of it
    with one tap. Remembered per browser (localStorage) — a convenience,
    not a record.
+   ⭐ 27 Dec 2026 — HIDDEN ISN'T GONE. A tester minimized it and found
+   no way back ("there's no button to put them back!"). Minimized now
+   leaves one slim line with a Show button; Show restores the strip and
+   forgets the choice.
    Nothing renders until artist_featured() answers with at least one
    artist, so an empty strip never teaches people the feature is broken.
    Avatars go through /api/photo/sign, same door as the story rail.
@@ -26,7 +30,6 @@ export default function ArtistStrip() {
     let h = false;
     try { h = localStorage.getItem(KEY) === '1'; } catch { h = false; }
     setHidden(h);
-    if (h) return undefined;
     let live = true;
     (async () => {
       const { data } = await browserClient().rpc('artist_featured');
@@ -47,18 +50,33 @@ export default function ArtistStrip() {
     return () => { live = false; };
   }, []);
 
-  if (hidden || !list.length) return null;
+  if (!list.length) return null;
 
   function hide() {
     try { localStorage.setItem(KEY, '1'); } catch { /* still hides for now */ }
     setHidden(true);
+  }
+  function show() {
+    try { localStorage.removeItem(KEY); } catch { /* still shows for now */ }
+    setHidden(false);
+  }
+
+  if (hidden) {
+    return (
+      <section className="art-strip art-min" aria-label="Artists on Sober Book, minimized">
+        <div className="art-band">
+          <span>♪ Artists on <BrandName /></span>
+          <button type="button" className="art-hide" onClick={show}>Show</button>
+        </div>
+      </section>
+    );
   }
 
   return (
     <section className="art-strip" aria-label="Artists on Sober Book">
       <div className="art-band">
         <span>♪ Artists on <BrandName /></span>
-        <button type="button" className="art-hide" onClick={hide}>Hide</button>
+        <button type="button" className="art-hide" onClick={hide}>Minimize</button>
       </div>
       <div className="art-cards">
         {list.map((r) => (

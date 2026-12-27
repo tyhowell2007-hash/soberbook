@@ -24,3 +24,23 @@ export function appPlatform() {
   if (ua.includes('SoberBookiOS') || ua.includes('RecoveryBelongs')) return 'ios';
   return 'web';
 }
+
+/* The beta five plus the pages that are never locked. Moved here from
+   BetaFive.jsx on 27 Dec so the nudge engine (lib/right-moment.js) can
+   stop suggesting tools a tester can't open — the Resume builder kept
+   being pitched and then showing "Coming soon" ("Resume whyyyy"). */
+const OPEN = [
+  '/wall', '/chat', '/friends', '/room', '/readings', '/checkin', '/me', '/u',
+  // never locked
+  '/now', '/crisis', '/find-care', '/plan', '/help', '/rules', '/privacy', '/report', '/support', '/tickets',
+  '/notifications', '/beta', '/survey', '/login', '/welcome', '/reset',
+  '/delete-account', '/admin', '/more', '/auth', '/unsub',
+];
+
+export function isBetaOpen(path) {
+  if (!path || !path.startsWith('/')) return true;          // outside links
+  const p = path.split(/[?#]/)[0];
+  if (p === '/') return true;
+  return OPEN.some((o) => p === o || p.startsWith(o + '/'));
+}
+

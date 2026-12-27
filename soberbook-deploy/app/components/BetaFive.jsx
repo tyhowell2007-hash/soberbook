@@ -22,24 +22,9 @@
    ===================================================================== */
 import { useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { isBetaApp } from '../../lib/is-beta-app';
+import { isBetaApp, isBetaOpen as isOpen } from '../../lib/is-beta-app';
 import { browserClient } from '../../lib/supabase-browser';
 import { track } from '../../lib/track';
-
-const OPEN = [
-  '/wall', '/chat', '/friends', '/room', '/readings', '/checkin', '/me', '/u',
-  // never locked
-  '/now', '/crisis', '/find-care', '/plan', '/help', '/rules', '/privacy', '/report', '/support', '/tickets',
-  '/notifications', '/beta', '/survey', '/login', '/welcome', '/reset',
-  '/delete-account', '/admin', '/more', '/auth', '/unsub',
-];
-
-function isOpen(path) {
-  if (!path || !path.startsWith('/')) return true;          // outside links
-  const p = path.split(/[?#]/)[0];
-  if (p === '/') return true;
-  return OPEN.some((o) => p === o || p.startsWith(o + '/'));
-}
 
 let toastTimer;
 function toast() {
