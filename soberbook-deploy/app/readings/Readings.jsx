@@ -69,9 +69,9 @@ export default function Readings({ today, index }) {
           isn't going to work on them — and somebody who does believe
           should know it isn't a church trying to recruit them either. */}
       <p className="rd-foot">
-        Readings from many faiths, each in an old public-domain
-        translation with its source underneath. Nobody has to believe any
-        of it. Take what helps and leave the rest.
+        Words from philosophers, essayists and poets, each a public-domain
+        passage with its source underneath. No religion required. Take what
+        helps and leave the rest.
       </p>
 
       <Link href="/quiet" className="rd-out">&larr; back to Reflections</Link>

@@ -230,11 +230,12 @@ export default function Wall({ answers, mine }) {
         doctor, a therapist and medication — never instead of them.
       </p>
 
-      {/* 13 Dec 2026 — readings now come from many faiths (faiths.js). */}
-      <h2 className="hp-h hp-h2">Wisdom from many traditions</h2>
+      {/* 28 Dec 2026 — readings are now secular, spiritual literature
+          (reflections.js). Jesse: no multi-faith readings anywhere. */}
+      <h2 className="hp-h hp-h2">Words that steady you</h2>
       <p className="hp-lede">
-        Buddhist, Taoist, Hindu, Muslim, Sufi, Jewish and Christian
-        readings. One a day, the same one for everybody.
+        Philosophers, essayists and poets on hope, pain and starting
+        again. One a day, the same one for everybody.
       </p>
       <Link href="/readings" className="btn hp-room">
         <span aria-hidden="true">📖 </span>Today’s reading

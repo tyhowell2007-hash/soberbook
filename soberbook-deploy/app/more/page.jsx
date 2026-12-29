@@ -39,7 +39,7 @@ import './foryou.css';
    overwhelming). Only the first six show until "See all tools". */
 const TOOLS = [
   { id: 'checkin',  href: '/wall#pledge',   label: 'Check in',         sub: 'How you’re doing today' },
-  { id: 'readings', href: '/readings',      label: 'Daily readings',   sub: 'Wisdom from many faiths' },
+  { id: 'readings', href: '/readings',      label: 'Daily readings',   sub: 'Words that steady you' },
   { id: 'tenth',    href: '/tenth',         label: 'Daily reflection', sub: 'Look back at your day' },
   { id: 'plan',     href: '/plan',          label: 'Your safety plan', sub: 'What to do on a hard day' },
   { id: 'gratitude',href: '/gratitude',     label: 'Gratitude',        sub: 'One good thing' },
