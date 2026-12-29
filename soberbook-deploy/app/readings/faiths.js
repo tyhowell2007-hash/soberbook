@@ -1,3 +1,6 @@
+/* ⛔ RETIRED 28 Dec 2026 — nothing imports this any more. The daily
+   readings now come from reflections.js (Jesse: no multi-faith readings).
+   Kept only because the web upload can't delete files; safe to remove. */
 /* =====================================================================
    DAILY READINGS — INTERFAITH.  13 Dec 2026.
 

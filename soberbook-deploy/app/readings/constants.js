@@ -7,4 +7,4 @@
    on every phone that opens the page.
 
    One string, its own file, no doubt about it. */
-export const TRANSLATION = 'World English Bible · public domain';
+export const TRANSLATION = 'Public domain';

@@ -55,7 +55,7 @@ const GROUPS = [
       { href: '/checkin',   label: 'Check in',        sub: 'How you’re doing today' },
       { href: '/gratitude', label: 'Gratitude',       sub: 'One good thing' },
       { href: '/tenth',     label: 'Daily reflection', sub: 'Look back at your day' },
-      { href: '/readings',  label: 'Daily readings',  sub: 'Wisdom from many faiths' },
+      { href: '/readings',  label: 'Daily readings',  sub: 'Words that steady you' },
       { href: '/plan',      label: 'Your safety plan',sub: 'What to do on a hard day' },
       { href: '/share',     label: 'Share my profile', sub: 'Your QR code and link' },
       { href: '/resume',    label: '📝 Resume builder', sub: 'Free, professional, ready in minutes' },

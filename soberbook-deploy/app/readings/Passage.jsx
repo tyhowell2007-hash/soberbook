@@ -125,8 +125,10 @@ export default function Passage({ r, back }) {
       <div className="rd-passage">
         {r.verses.map(function (v) {
           return (
-            <p key={v[0]} className="rd-v">
-              <span className="rd-vn" aria-hidden="true">{v[0]}</span>
+            <p key={v[0]} className="rd-v" style={r.plain ? { whiteSpace: 'pre-line' } : undefined}>
+              {/* 28 Dec: the new readings are paragraphs and stanzas, not
+                  chapter-and-verse, so they carry `plain` and no numbers. */}
+              {!r.plain && <span className="rd-vn" aria-hidden="true">{v[0]}</span>}
               {v[1]}
             </p>
           );
