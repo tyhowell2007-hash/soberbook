@@ -7,7 +7,7 @@ import { isIosApp } from '../../lib/is-ios-app';
 import { isPhone, isIPhoneBrowser } from '../../lib/is-phone';
 import GetApp from './GetApp';
 import { track, setActiveMission, refreshBetaStatus } from '../../lib/track';
-import { setActive as setCoachMission, loadGuide, BETA_LOOK, BETA_DAYS } from '../../lib/beta-guide';
+import { setActive as setCoachMission, loadGuide, BETA_LOOK, BETA_DAYS, missionDay } from '../../lib/beta-guide';
 import BrandName from '../components/BrandName';
 
 /* =====================================================================
@@ -94,8 +94,8 @@ export default function Lab() {
      kind 'mission' and feature = the mission's id), shown right after
      "I did it". Week 1 is guided; week 2 is mostly free days, so we can
      see what people open without being asked. */
-  const dayNow = lab.agreed_at
-    ? Math.floor((Date.now() - new Date(lab.agreed_at).getTime()) / 86400000) + 1 : 1;
+  /* 28 Dec: fitted to the days left before the beta closes 14 Jan. */
+  const dayNow = missionDay(lab.agreed_at);
   /* my_beta_lab sends missions ordered by week then sort, without the
      sort number, so a mission's day is its place within its week. */
   const dayOf = (m) => (m.week - 1) * 7 + 1

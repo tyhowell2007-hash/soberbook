@@ -15,6 +15,38 @@ import { isBetaApp } from './is-beta-app';
 export const BETA_DAYS = 14;
 const ACTIVE_KEY = 'rb_beta_active_mission';
 
+/* ⏳ 28 Dec 2026 — EVERY TRIAL ENDS 14 JAN. The team decided on 27 Dec:
+   the beta is open now, anyone can join, and it closes 14 Jan (launch
+   25 Jan, focus groups in between). A tester who joins late gets their
+   14 missions squeezed into the days they have left, so everybody
+   reaches the Day 14 wrap-up (recommend / keep / cut) before it closes.
+   Joined with 14+ days left: one mission a day, exactly as before.
+   Joined on the last day: everything unlocks at once.
+   Days are New York calendar days, like the daily reading. */
+export const BETA_END = '2027-01-14';
+
+function nyDay(d) {
+  const [y, m, dd] = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).format(d).split('-').map(Number);
+  return Math.round(Date.UTC(y, m - 1, dd) / 86400000);
+}
+
+/* How many missions are unlocked for a tester who started at `startISO`.
+   Can go past BETA_DAYS once the beta has closed, which is how callers
+   know it's finished. */
+export function missionDay(startISO, now = new Date()) {
+  if (!startISO) return 1;
+  const start = nyDay(new Date(startISO));
+  const today = nyDay(now);
+  const end = nyDay(new Date(BETA_END + 'T12:00:00Z'));
+  const elapsed = Math.max(0, today - start);           // 0 on the first day
+  const span = end - start + 1;                         // calendar days available
+  if (span >= BETA_DAYS || today > end) return elapsed + 1;
+  if (span <= 1 || today >= end) return BETA_DAYS;
+  return Math.min(BETA_DAYS, Math.max(1, Math.floor(((elapsed + 1) * BETA_DAYS) / span)));
+}
+
 let cache = null;
 let inflight = null;
 
@@ -25,7 +57,7 @@ export function dayOf(lab, m) {
 
 export function guideFrom(lab) {
   if (!lab || !lab.agreed_at) return null;
-  const dayNow = Math.max(1, Math.floor((Date.now() - new Date(lab.agreed_at).getTime()) / 86400000) + 1);
+  const dayNow = missionDay(lab.agreed_at);
   const missions = (lab.missions || []).map((m) => ({ ...m, day: dayOf(lab, m) }));
   if (!missions.length) return null;
   const open = missions.filter((m) => m.day <= dayNow);
