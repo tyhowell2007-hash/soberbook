@@ -14,7 +14,7 @@ export default function Community({ rows, cat, counts, href, L }) {
     <section className="results" aria-labelledby="rm-comm" style={{ marginTop: 18 }}>
       <h2 id="rm-comm" style={{ fontSize: 20 }}>{es ? 'Recursos comunitarios cerca' : 'Community resources nearby'}</h2>
       <p className="small">{es ? 'Reuniones, comida, vivienda y más, de las listas de los consejos ROSC de Illinois.' : 'Meetings, food, housing and more, from Illinois ROSC council resource lists.'}</p>
-      <div className="rm-chips">
+      <div className="rm-chips cm-chips">
         <a className="rm-chip" href={href(null)} aria-current={!cat ? 'true' : undefined}>{es ? 'Todo' : 'All'}</a>
         {Object.keys(CATS).filter((k) => counts[k]).sort((a, b) => rank(a) - rank(b)).map((k) => (
           <a key={k} className="rm-chip" href={href(k)} aria-current={cat === k ? 'true' : undefined}>{catLabel(k, L)} <span className="rm-ct">{counts[k]}</span></a>
