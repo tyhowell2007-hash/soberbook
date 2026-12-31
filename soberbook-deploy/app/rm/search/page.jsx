@@ -3,7 +3,7 @@ import { t } from '../../../lib/rm/t';
 import { LEVEL, HELP, helpKind, levels, programs, cleanName, splitPhone, placePath, miles } from '../../../lib/rm/words';
 import NearMe from '../NearMe';
 import { AutoSubmit, SendList, TapLink } from './SearchBits';
-import Community from './Community';
+import Community, { rank } from './Community';
 import { CATS, checkedLine } from '../../../lib/rm/community';
 
 export const dynamic = 'force-dynamic';
@@ -59,7 +59,10 @@ export default async function Search({ searchParams }) {
     for (const c of ck.data || []) checked[c.id] = c.checked;
   }
   const counts = comm.reduce((m, x) => ((m[x.category] = (m[x.category] || 0) + 1), m), {});
-  const commRows = (cat ? comm.filter((x) => x.category === cat) : comm).slice(0, 25);
+  /* Recovery help and basic needs first, then the rest of town; nearest first within each. */
+  const grp = (x) => (rank(x.category) < 99 ? 0 : 1);
+  const commRows = (cat ? comm.filter((x) => x.category === cat) : comm)
+    .slice().sort((a, b) => grp(a) - grp(b) || a.miles - b.miles).slice(0, 25);
   const ct = (k) => (facets && facets[k] != null ? facets[k] : '');
   const qs = (over) => {
     const p = new URLSearchParams();

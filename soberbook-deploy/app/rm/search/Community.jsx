@@ -3,6 +3,10 @@ import { splitPhone, miles } from '../../../lib/rm/words';
 
 /* Community resources near the search, under the treatment results.
    Category chips are plain links, so it works with no JavaScript. */
+/* Recovery help first, then everyday needs, then places and services in town; nearest first within each. */
+export const FIRST = ['crisis_hotline','meetings','treatment','moud','recovery_housing','harm_reduction','recovery_support','peer_support','mental_health','healthcare','food','housing'];
+export const rank = (c) => { const i = FIRST.indexOf(c); return i < 0 ? 99 : i; };
+
 export default function Community({ rows, cat, counts, href, L }) {
   const es = L === 'es';
   if (!rows.length && !cat) return null;
@@ -10,9 +14,9 @@ export default function Community({ rows, cat, counts, href, L }) {
     <section className="results" aria-labelledby="rm-comm" style={{ marginTop: 18 }}>
       <h2 id="rm-comm" style={{ fontSize: 20 }}>{es ? 'Recursos comunitarios cerca' : 'Community resources nearby'}</h2>
       <p className="small">{es ? 'Reuniones, comida, vivienda y más, de las listas de los consejos ROSC de Illinois.' : 'Meetings, food, housing and more, from Illinois ROSC council resource lists.'}</p>
-      <div className="rm-chips">
+      <div className="rm-chips cm-chips">
         <a className="rm-chip" href={href(null)} aria-current={!cat ? 'true' : undefined}>{es ? 'Todo' : 'All'}</a>
-        {Object.keys(CATS).filter((k) => counts[k]).map((k) => (
+        {Object.keys(CATS).filter((k) => counts[k]).sort((a, b) => rank(a) - rank(b)).map((k) => (
           <a key={k} className="rm-chip" href={href(k)} aria-current={cat === k ? 'true' : undefined}>{catLabel(k, L)} <span className="rm-ct">{counts[k]}</span></a>
         ))}
       </div>
@@ -21,7 +25,7 @@ export default function Community({ rows, cat, counts, href, L }) {
         return (
           <article className="res" key={'c' + x.id}>
             <div style={{ display: 'grid', gap: 6, minWidth: 0 }}>
-              <span className="pill">{catLabel(x.category, L)}</span>
+              <span className={`pill ${rank(x.category) < 12 ? 'p-cm' : 'p-cx'}`}>{catLabel(x.category, L)}</span>
               <h3>{x.url ? <a href={x.url} target="_blank" rel="noopener noreferrer">{x.name}</a> : x.name}</h3>
               <p className="meta">
                 {x.hotline_only ? (es ? 'Llame a la línea directa; dirección confidencial' : 'Call the hotline; address kept private')
