@@ -3,6 +3,8 @@ import { t } from '../../../lib/rm/t';
 import { LEVEL, HELP, helpKind, levels, programs, cleanName, splitPhone, placePath, miles } from '../../../lib/rm/words';
 import NearMe from '../NearMe';
 import { AutoSubmit, SendList, TapLink } from './SearchBits';
+import Community from './Community';
+import { CATS, checkedLine } from '../../../lib/rm/community';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Find care near you' };
@@ -33,9 +35,11 @@ export default async function Search({ searchParams }) {
   const pay = arr(sp.pay).filter((x) => PAY_KEYS.some((p) => p[0] === x));
   const sort = sp.sort === 'name' ? 'name' : 'mi';
   const view = sp.view === 'map' ? 'map' : 'list';
+  const cat = Object.keys(CATS).includes(sp.cat) ? sp.cat : null;
   const page = Math.max(1, Math.min(50, parseInt(sp.page || '1', 10) || 1));
 
-  let rows = [], total = 0, facets = null, err = null;
+  let rows = [], total = 0, facets = null, err = null, comm = [];
+  const checked = {};
   if (where) {
     const [res, fac] = await Promise.all([
       db().rpc('rm_search', { p_lat: where.lat, p_lon: where.lon, p_radius: r, p_help: help,
@@ -46,7 +50,16 @@ export default async function Search({ searchParams }) {
     rows = res.data || [];
     total = rows[0]?.total || 0;
     facets = fac.data || null;
+    /* Community listings (all categories, for the chip counts) and when each SAMHSA listing was last checked. */
+    const [cm, ck] = await Promise.all([
+      db().rpc('rm_community', { p_lat: where.lat, p_lon: where.lon, p_radius: r, p_cat: null, p_limit: 100 }),
+      rows.length ? db().rpc('rm_checked', { p_ids: rows.map((x) => String(x.id)) }) : Promise.resolve({ data: [] }),
+    ]);
+    comm = cm.data || [];
+    for (const c of ck.data || []) checked[c.id] = c.checked;
   }
+  const counts = comm.reduce((m, x) => ((m[x.category] = (m[x.category] || 0) + 1), m), {});
+  const commRows = (cat ? comm.filter((x) => x.category === cat) : comm).slice(0, 25);
   const ct = (k) => (facets && facets[k] != null ? facets[k] : '');
   const qs = (over) => {
     const p = new URLSearchParams();
@@ -146,7 +159,7 @@ export default async function Search({ searchParams }) {
                       <span className={`pill p-${k}`}>{HELP[L][k]}</span>
                       <h3><a href={b + placePath(x)}>{n.name}</a></h3>
                       <p className="meta"><span className="mi">{miles(x.miles, L)}</span> · {x.city}, {x.state}{n.site ? ` · ${n.site}` : ''}</p>
-                      <span className="src">{t('from_samhsa', L)}</span>
+                      <span className="src">{t('from_samhsa', L)}{checked[String(x.id)] ? ` · ${checkedLine(checked[String(x.id)], L)}` : ''}</span>
                       <div className="rm-chips">{levels(x.levels_of_care, L).slice(0, 4).map((c) => <span className="rm-chip" key={c}>{c}</span>)}{programs(x.specialties, L).slice(0, 1).map((c) => <span className="rm-chip" key={c}>{c}</span>)}</div>
                     </div>
                     <div className="right">
@@ -158,6 +171,7 @@ export default async function Search({ searchParams }) {
                 );
               })}
             </div>
+            <Community rows={commRows} cat={cat} counts={counts} L={L} href={(k) => qs({ cat: k || undefined, page: undefined }) + '#rm-comm'} />
             {(page > 1 || page * PER < total) && (
               <div className="actions" style={{ justifyContent: 'center' }}>
                 {page > 1 && <a className="rm-btn ghost sm" href={qs({ page: page - 1 })}>{es ? '← Anteriores' : '← Previous'}</a>}

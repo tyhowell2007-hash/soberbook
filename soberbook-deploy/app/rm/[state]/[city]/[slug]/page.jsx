@@ -4,6 +4,7 @@ import { t } from '../../../../../lib/rm/t';
 import { HELP, HELP_LONG, helpKind, levels, programs, certs, pays, langs, cleanName, splitPhone, placePath, STATE_NAME } from '../../../../../lib/rm/words';
 import { TapLink, SendList } from '../../../search/SearchBits';
 import { NumberWorked, UpdateForm } from './PlaceBits';
+import { checkedLine } from '../../../../../lib/rm/community';
 
 export const dynamic = 'force-dynamic';
 
@@ -50,6 +51,8 @@ export default async function Place({ params }) {
   const facts = c.provider?.facts || {};
   const addr = [c.address_line1, `${c.city}, ${c.state} ${c.zip || ''}`.trim()].filter(Boolean).join(', ');
   const dirs = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(addr)}`;
+  const ck = await db().rpc('rm_checked', { p_ids: [String(c.id)] });
+  const checkedOn = ck.data?.[0]?.checked;
   const near = (c.near || []).map((o) => ({ ...o, mi: parseFloat(o.mi) }));
 
   return (
@@ -59,7 +62,7 @@ export default async function Place({ params }) {
         <span className={`pill p-${k}`}>{HELP[L][k]}</span>
         <h1>{n.name}</h1>
         <p className="lede" style={{ marginTop: -6 }}>{n.site ? `${n.site} · ` : ''}{c.city}, {STATE_NAME[c.state] || c.state}</p>
-        <span className="src">{t('from_samhsa', L)}</span>
+        <span className="src">{t('from_samhsa', L)}{checkedOn ? ` · ${checkedLine(checkedOn, L)}` : ''}</span>
       </div>
 
       <div className="detail">
