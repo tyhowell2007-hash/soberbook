@@ -46,7 +46,7 @@ export default function Lab() {
 
   if (!phone) return (
     <div className="bl-card"><h3>Beta Lab is on your phone</h3>
-      <p style={{ margin: 0 }}>Open the app on your phone to see your missions and check-ins.</p></div>
+      <p style={{ margin: 0 }}>Open the app on your phone to see your activities and check-ins.</p></div>
   );
 
   if (lab === undefined) return <p className="bl-small" style={{ padding: 12 }}>One second…</p>;
@@ -84,7 +84,7 @@ export default function Lab() {
   return (
     <>
       <div className="bl-card bl-intro">
-        <p style={{ margin: 0 }}>Thanks for being one of our first. Every mission is optional; skip anything you&rsquo;re not comfortable with.</p>
+        <p style={{ margin: 0 }}>Thanks for being one of our first. Every activity is optional; skip anything you&rsquo;re not comfortable with.</p>
       </div>
       {msg && <p className="bl-ok" role="status">{msg}</p>}
 

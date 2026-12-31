@@ -46,7 +46,7 @@ export default function BetaToday() {
   }
 
   return (
-    <section aria-label="Today's beta mission" style={wrap(false)}>
+    <section aria-label="Today's beta activity" style={wrap(false)}>
       <div style={{ fontSize: 11, letterSpacing: '.08em', textTransform: 'uppercase', color: BETA_LOOK.soft }}>
         🧪 Your beta · day {m.day} of {BETA_DAYS}
       </div>

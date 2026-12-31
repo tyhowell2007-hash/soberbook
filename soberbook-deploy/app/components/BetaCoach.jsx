@@ -83,14 +83,14 @@ export default function BetaCoach({ on }) {
   return (
     <>
       {ready && (
-        <div role="dialog" aria-label="Today's mission is done" style={{
+        <div role="dialog" aria-label="Today's activity is done" style={{
           position: 'fixed', left: 10, right: 10, bottom: 'calc(env(safe-area-inset-bottom, 0px) + 84px)', zIndex: 9999,
           background: '#fff', color: '#1b1040', borderRadius: 20, padding: '16px 16px 14px',
           boxShadow: '0 12px 40px rgba(40,20,120,.35)', border: '2px solid #5b2bd9',
           font: '500 15px/1.35 system-ui, -apple-system, sans-serif', maxWidth: 500, margin: '0 auto',
         }}>
           <div style={{ fontSize: 26, lineHeight: 1 }} aria-hidden="true">🎉</div>
-          <div style={{ fontWeight: 800, fontSize: 18, margin: '6px 0 2px' }}>That&rsquo;s today&rsquo;s mission!</div>
+          <div style={{ fontWeight: 800, fontSize: 18, margin: '6px 0 2px' }}>That&rsquo;s today&rsquo;s activity!</div>
           <div style={{ color: '#4a4170', marginBottom: 12 }}>Two quick taps and day {ready.day} is done.</div>
           <div style={{ display: 'flex', gap: 8 }}>
             <button type="button" onClick={() => {
@@ -107,7 +107,7 @@ export default function BetaCoach({ on }) {
       )}
 
       {showBar && !ready && (
-        <div role="region" aria-label="Your beta mission" style={{
+        <div role="region" aria-label="Your beta activity" style={{
           position: 'fixed', top: 'calc(env(safe-area-inset-top, 0px) + 6px)', left: 8, right: 8, zIndex: 9998,
           background: BETA_LOOK.grad, color: BETA_LOOK.ink, borderRadius: 16, padding: '10px 12px',
           boxShadow: '0 6px 22px rgba(40,20,120,.35)', display: 'flex', gap: 10, alignItems: 'center',
@@ -116,7 +116,7 @@ export default function BetaCoach({ on }) {
           <span aria-hidden="true" style={{ fontSize: 22 }}>🧪</span>
           <span style={{ flex: 1, minWidth: 0 }}>
             <span style={{ display: 'block', fontSize: 11, letterSpacing: '.06em', textTransform: 'uppercase', color: BETA_LOOK.soft }}>
-              Day {active.day} mission
+              Day {active.day} activity
             </span>
             <span style={{ display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               {String(active.title || '').replace(/^Day \d+ · /, '')}
@@ -129,7 +129,7 @@ export default function BetaCoach({ on }) {
             background: '#fff', color: '#3b1aa8', border: 0, borderRadius: 999, padding: '8px 12px',
             font: '800 13px system-ui', whiteSpace: 'nowrap',
           }}>I did it ✓</button>
-          <button type="button" aria-label="Hide mission bar" onClick={() => { setActive(null); setAct(null); }}
+          <button type="button" aria-label="Hide activity bar" onClick={() => { setActive(null); setAct(null); }}
             style={{ background: 'transparent', color: BETA_LOOK.soft, border: 0, fontSize: 18, padding: 2 }}>✕</button>
         </div>
       )}
@@ -146,7 +146,7 @@ export default function BetaCoach({ on }) {
           <span aria-hidden="true">🧪</span>
           {guide.finished ? 'Beta done' : `Day ${guide.dayNow}`}
           {!guide.allDoneToday && (
-            <span aria-label="mission waiting" style={{
+            <span aria-label="activity waiting" style={{
               width: 9, height: 9, borderRadius: 9, background: '#ffd84d', boxShadow: '0 0 0 2px #fff',
             }} />
           )}

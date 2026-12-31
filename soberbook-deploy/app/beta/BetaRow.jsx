@@ -20,7 +20,7 @@ export default function BetaRow() {
       <div className="mo-card">
         <Link href="/beta" className="mm-row mo-row">
           <span className="mm-rt">🧪 Beta Lab</span>
-          <span className="mm-rs">This week&rsquo;s missions and quick check-ins</span>
+          <span className="mm-rs">This week&rsquo;s activities and quick check-ins</span>
         </Link>
       </div>
     </section>
