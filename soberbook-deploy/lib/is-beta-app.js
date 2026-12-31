@@ -32,6 +32,9 @@ export function appPlatform() {
 const OPEN = [
   '/wall', '/chat', '/friends', '/room', '/readings', '/checkin', '/me', '/u',
   // never locked
+  // 30 Dec: the resource map (RecoveryMap) opens in the beta. Jesse: it's the
+  // strongest reason for the Illinois ROSC councils to test the app.
+  '/rm',
   '/now', '/crisis', '/find-care', '/plan', '/help', '/rules', '/privacy', '/report', '/support', '/tickets',
   '/notifications', '/beta', '/survey', '/login', '/welcome', '/reset',
   '/delete-account', '/admin', '/more', '/auth', '/unsub',
