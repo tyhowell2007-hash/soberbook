@@ -6,7 +6,7 @@ import { browserClient } from '../../../lib/supabase-browser';
 import Wordmark from '../../components/Wordmark';
 
 /* The /admin/beta board. Counts only — never names (Kenny's rule). */
-const GOAL = 40;
+const GOAL = 100;   // 30 Dec: raised for the Illinois ROSC councils (Jesse). Display only, nothing is capped.
 
 export default function Board() {
   const [rep, setRep] = useState(null);
@@ -94,8 +94,8 @@ export default function Board() {
 
         <div className="bl-card">
           <h3>Last 7 days</h3>
-          <div className="bl-kv"><span>Missions done</span><b>{done}</b></div>
-          <div className="bl-kv"><span>Missions skipped</span><b>{skipped}</b></div>
+          <div className="bl-kv"><span>Activities done</span><b>{done}</b></div>
+          <div className="bl-kv"><span>Activities skipped</span><b>{skipped}</b></div>
           <div className="bl-kv"><span>Mood on open → close</span><b>{mood.n >= 5 ? `${mood.open ?? '–'} → ${mood.close ?? '–'}` : 'needs 5+ testers'}</b></div>
           <div className="bl-kv"><span>App opens</span><b>{ev['app.open'] || 0}</b></div>
           <div className="bl-kv"><span>Problem reports opened from Beta Lab</span><b>{ev['beta.report_open'] || 0}</b></div>

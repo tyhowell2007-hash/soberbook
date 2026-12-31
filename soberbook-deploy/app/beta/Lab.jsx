@@ -62,7 +62,7 @@ export default function Lab() {
 
   if (!phone) return (
     <div className="bl-card"><h3>Beta Lab is on your phone</h3>
-      <p style={{ margin: 0 }}>Open the app on your phone to see your missions and check-ins.</p></div>
+      <p style={{ margin: 0 }}>Open the app on your phone to see your activities and check-ins.</p></div>
   );
 
   if (lab === undefined) return <p className="bl-small" style={{ padding: 12 }}>One second…</p>;
@@ -147,7 +147,7 @@ export default function Lab() {
               <div style={{ fontSize: 15 }}>
                 {today ? 'Here’s today. About five minutes, and skipping is always fine.'
                   : dayNow > BETA_DAYS ? 'You finished. Thank you for every answer.'
-                  : 'You’re all caught up. Tomorrow’s mission opens tomorrow.'}
+                  : 'You’re all caught up. Tomorrow’s activity opens tomorrow.'}
               </div>
             </div>
             {msg && <p className="bl-ok" role="status">{msg}</p>}

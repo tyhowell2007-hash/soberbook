@@ -70,7 +70,7 @@ export default function BetaInviteCard() {
         </div>
         <div className="bl-facts">
           <div className="bl-fact"><i aria-hidden="true">⏱</i>4 to 6 weeks</div>
-          <div className="bl-fact"><i aria-hidden="true">✓</i>A few optional 5-minute missions a week</div>
+          <div className="bl-fact"><i aria-hidden="true">✓</i>A few optional 5-minute activities a week</div>
           <div className="bl-fact"><i aria-hidden="true">🛡</i>Your words are never tracked. Leave any time.</div>
         </div>
         <div>
