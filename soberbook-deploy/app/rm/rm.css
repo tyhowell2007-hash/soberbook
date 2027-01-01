@@ -267,3 +267,8 @@ html body:has(> .rm){max-width:none;margin:0;border:0;background:transparent;min
 
 /* Home hero without the portrait column (6 Nov 2026). */
 .rm .hero.solo{grid-template-columns:1fr;max-width:760px}
+.rm .fbox{display:grid;gap:18px}
+.rm .fbox[open]{display:grid}
+.rm .fbox>summary{list-style:none;cursor:pointer;justify-self:start}
+.rm .fbox>summary::-webkit-details-marker{display:none}
+@media (min-width:861px){.rm .fbox>summary{display:none}}
