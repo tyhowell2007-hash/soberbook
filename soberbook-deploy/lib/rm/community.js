@@ -7,8 +7,9 @@
    it was last checked, the same as every SAMHSA listing now does.
 
    🔴 Only rows a moderator approved (status 'live') are ever returned,
-   by rm_community() in the database. Domestic violence shelters come
-   back with no address and no pin: hotline only.
+   by rm_community() in the database. Rows marked hotline_only come back
+   with no address and no pin. Domestic violence shelters are listed
+   in full (decision 31 Dec 2026).
    ===================================================================== */
 export const CATS = {
   meetings: ['Recovery meetings', 'Reuniones de recuperación'],
