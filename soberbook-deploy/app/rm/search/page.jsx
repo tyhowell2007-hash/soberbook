@@ -88,6 +88,10 @@ export default async function Search({ searchParams }) {
         <div style={{ display: 'grid', gap: 4 }}>
           <h1>{where ? `${t('help_near', L)} ${where.label}` : t('where_q', L)}</h1>
           {where && <p className="small" aria-live="polite">{total} {t('places_within', L)} {r} {t('miles_word', L)}, {sort === 'name' ? t('az', L) : t('closest_first', L)}</p>}
+          {/* One line that points to the community listings further down, so nobody has to scroll to find them. */}
+          {where && comm.length > 0 && (
+            <p className="small"><a href="#rm-comm" style={{ fontWeight: 700 }}>{L === 'es' ? `Además, ${comm.length >= 100 ? '100+' : comm.length} recursos comunitarios cerca: reuniones, comida, vivienda →` : `Plus ${comm.length >= 100 ? '100+' : comm.length} community resources nearby: meetings, food, housing →`}</a></p>
+          )}
         </div>
         {where && rows.length > 0 && (
           <div className="actions">
