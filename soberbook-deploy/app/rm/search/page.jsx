@@ -2,7 +2,7 @@ import { base, lang, db, geocode } from '../../../lib/rm/server';
 import { t } from '../../../lib/rm/t';
 import { LEVEL, HELP, helpKind, levels, programs, cleanName, splitPhone, placePath, miles } from '../../../lib/rm/words';
 import NearMe from '../NearMe';
-import { AutoSubmit, SendList, TapLink } from './SearchBits';
+import { AutoSubmit, SendList, TapLink, OpenWide } from './SearchBits';
 import Community, { rank } from './Community';
 import { CATS, checkedLine } from '../../../lib/rm/community';
 
@@ -119,6 +119,9 @@ export default async function Search({ searchParams }) {
             <input type="hidden" name="near" value={near} />
             {sort !== 'mi' && <input type="hidden" name="sort" value={sort} />}
             {view !== 'list' && <input type="hidden" name="view" value={view} />}
+            <details className="fbox" id="rm-fbox">
+            <summary className="rm-btn ghost sm">{es ? 'Filtros' : 'Filters'}{(lv.length + pg.length + pay.length + (help !== 'any' ? 1 : 0)) > 0 ? ` (${lv.length + pg.length + pay.length + (help !== 'any' ? 1 : 0)})` : ''}</summary>
+            <OpenWide id="rm-fbox" />
             <fieldset className="fg"><legend>{t('how_far', L)}</legend>
               {[10, 20, 30, 50].map((m) => <label key={m}><input type="radio" name="r" value={m} defaultChecked={r === m} /> {m} {t('miles_word', L)}</label>)}
             </fieldset>
@@ -138,6 +141,7 @@ export default async function Search({ searchParams }) {
             </fieldset>
             <noscript><button className="rm-btn sm" type="submit">{t('show', L)}</button></noscript>
             <a className="rm-btn ghost sm" href={`${b}/search?near=${encodeURIComponent(near)}`}>{t('clear', L)}</a>
+            </details>
           </form>
 
           <div style={{ minWidth: 0, display: 'grid', gap: 12, alignContent: 'start' }}>
