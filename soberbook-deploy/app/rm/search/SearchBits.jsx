@@ -70,3 +70,12 @@ export function SendList({ rows, label, lang }) {
     </>
   );
 }
+
+// Filters start open on wide screens, folded behind a button on phones.
+export function OpenWide({ id }) {
+  useEffect(() => {
+    const d = document.getElementById(id);
+    if (d && window.matchMedia('(min-width: 861px)').matches) d.open = true;
+  }, [id]);
+  return null;
+}
